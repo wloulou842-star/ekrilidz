@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - أكريلي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+  <style>
+    body {
+      background: var(--bg);
+      padding-bottom: 100px;
+    }
+    header {
+      padding: 20px;
+      background: rgba(4,13,6,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+    header h1 {
+      font-size: 24px;
+    }
+    .header-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+    .btn-logout {
+      padding: 8px 16px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+    .btn-logout:hover { background: #dc2626; }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+    .tab {
+      padding: 10px 20px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      transition: 0.3s;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -12px;
+    }
+    .tab.active {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+    .tab:hover { color: var(--gold); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--glass);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-green);
+    }
+    .card-header {
+      padding: 15px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .card-status {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(40,167,69,0.2);
+      color: #4ade80;
+    }
+    .card-body { padding: 15px; }
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .stat-label { color: #94a3b8; font-size: 13px; }
+    .stat-value { font-weight: bold; color: var(--gold); }
+
+    .card-buttons {
+      display: flex;
+      gap: 8px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: 15px;
+    }
+    .btn-small {
+      flex: 1;
+      padding: 8px;
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      transition: 0.3s;
+    }
+    .btn-small:hover { background: var(--green-dark); }
+    .btn-danger { background: #ef4444; }
+    .btn-danger:hover { background: #dc2626; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+    .stat-box {
+      background: var(--glass);
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-box-number {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .stat-box-label {
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .message-item {
+      background: var(--glass);
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .message-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .message-from { font-weight: bold; color: var(--gold); }
+    .message-time { font-size: 12px; color: var(--muted); }
+    .message-content {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(4,13,6,0.97);
+      backdrop-filter: blur(15px);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0 20px 0;
+      border-top: 1px solid var(--border);
+      z-index: 99;
+    }
+    .nav-item {
+      text-align: center;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--muted);
+      transition: 0.3s;
+      flex: 1;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .fab {
+      position: fixed;
+      bottom: 80px;
+      left: 20px;  /* RTL: يسار */
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: var(--shadow-green);
+      transition: 0.3s;
+      z-index: 98;
+    }
+    .fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 30px rgba(40,167,69,0.6);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #94a3b8;
+    }
+    .empty-state h3 { color: #e2e8f0; margin-bottom: 10px; }
+
+    .quota-warn {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--gold);
+    }
+
+    @media (max-width: 768px) {
+      .listings-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1 class="gradient-text">📊 لوحة التحكم</h1>
+  <div class="header-right">
+    <span id="userEmail" style="font-size: 13px; color: #94a3b8;"></span>
+    <button class="btn-logout" id="logoutBtn">تسجيل الخروج</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="quotaBanner"></div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="overview">📊 نظرة عامة</button>
+    <button class="tab" data-tab="listings">🏠 إعلاناتي</button>
+    <button class="tab" data-tab="messages">💬 الرسائل</button>
+    <button class="tab" data-tab="profile">👤 البروفيل</button>
+  </div>
+
+  <div id="overview" class="tab-content active">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-box-number gradient-text" id="totalListings">0</div>
+        <div class="stat-box-label">إجمالي الإعلانات</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-number gradient-text" id="totalViews">0</div>
+        <div class="stat-box-label">إجمالي المشاهدات</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-number gradient-text" id="totalMessages">0</div>
+        <div class="stat-box-label">الرسائل</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-box-number gradient-text" id="remainingQuota">0</div>
+        <div class="stat-box-label">إعلانات متبقية</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="listings" class="tab-content">
+    <div id="listingsContainer" class="listings-grid"></div>
+    <div id="emptyListings" class="empty-state" style="display:none;">
+      <h3>📭 لا توجد إعلانات</h3>
+      <p>اضغط زر الإضافة لإنشاء إعلانك الأول</p>
+    </div>
+  </div>
+
+  <div id="messages" class="tab-content">
+    <div id="messagesContainer"></div>
+    <div id="emptyMessages" class="empty-state" style="display:none;">
+      <h3>💌 لا توجد رسائل</h3>
+      <p>ستظهر الرسائل هنا عندما يتواصل معك الزوار</p>
+    </div>
+  </div>
+
+  <div id="profile" class="tab-content">
+    <div class="card" style="max-width: 500px;">
+      <div class="card-body">
+        <h2 style="margin-bottom: 20px;">البيانات الشخصية</h2>
+        <div class="stat">
+          <span class="stat-label">البريد الإلكتروني:</span>
+          <span class="stat-value" id="profileEmail">-</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">رقم الهاتف:</span>
+          <span class="stat-value" id="profilePhone">-</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">حالة التوثيق:</span>
+          <span class="stat-value" id="verificationStatus">⏳ قيد الانتظار</span>
+        </div>
+        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+          <button class="btn-small" id="verifyBtn">✓ تحقق من حسابك</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fab" id="fabAdd" title="إضافة إعلان جديد">➕</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" data-nav="dashboard">📊 لوحة التحكم</div>
+  <div class="nav-item" data-nav="listings">🏠 الإعلانات</div>
+  <div class="nav-item" data-nav="messages">💬 الرسائل</div>
+  <div class="nav-item" data-nav="profile">👤 البروفيل</div>
+</div>
+
+<script type="module">
+  import { auth, db, storage, requireAuth, logout } from "./js/firebase-init.js";
+import { toast, confirmDialog, initUXHelpers, skeletonCard, staggerIn } from "./js/ux-helpers.js";
+initUXHelpers();
+  import { collection, query, where, orderBy, limit, getDocs, doc, getDoc, deleteDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { ref, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+  import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { esc, el } from "./js/sanitize.js";
+  import { cleanupLegacyStorage } from "./js/nav.js";
+
+  cleanupLegacyStorage();
+
+  // ── حارس: لازم يكون مسجّل ──
+  let currentUser = null;
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUser = user;
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('profileEmail').textContent = user.email;
+    init();
+  });
+
+  function init() {
+    loadUserData();
+    loadListings();
+    loadMessages();
+  }
+
+  async function loadUserData() {
+    try {
+      const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+      if (userSnap.exists()) {
+        const data = userSnap.data();
+        document.getElementById('profilePhone').textContent = data.phone || '-';
+        if (data.vip) {
+          document.getElementById('verificationStatus').innerHTML = '👑 VIP';
+        } else if (data.verified) {
+          document.getElementById('verificationStatus').textContent = '✅ موثق';
+        }
+        const count = data.listingsCount || 0;
+        const remaining = data.vip ? '∞' : Math.max(0, 2 - count);
+        document.getElementById('remainingQuota').textContent = remaining;
+
+        if (!data.vip && count >= 2) {
+          const banner = document.createElement('div');
+          banner.className = 'quota-warn';
+          banner.appendChild(document.createTextNode('⚠️ وصلت لحد الـ 2 إعلانات المجانية. '));
+          const link = document.createElement('a');
+          link.href = 'create-listing.html';
+          link.style.color = 'var(--gold)';
+          link.style.textDecoration = 'underline';
+          link.textContent = 'وثّق إعلانك';
+          banner.appendChild(link);
+          banner.appendChild(document.createTextNode(' للحصول على VIP ونشر غير محدود.'));
+          document.getElementById('quotaBanner').appendChild(banner);
+        }
+      }
+    } catch (error) {
+      console.error('Error loading user:', error);
+    }
+  }
+
+  // ── Listings (XSS-safe) ──
+  async function loadListings() {
+    try {
+      const snap = await getDocs(query(
+        collection(db, 'listings'),
+        where('hostId', '==', currentUser.uid)
+      ));
+
+      const listings = [];
+      snap.forEach(d => listings.push({ id: d.id, ...d.data() }));
+
+      document.getElementById('totalListings').textContent = listings.length;
+
+      const container = document.getElementById('listingsContainer');
+      container.textContent = '';
+
+      if (listings.length === 0) {
+        document.getElementById('emptyListings').style.display = 'block';
+        return;
+      }
+
+      listings.forEach(listing => {
+        const card = el('div', { class: 'card' });
+
+        const header = el('div', { class: 'card-header' });
+        header.appendChild(el('div', { class: 'card-title' }, listing.title || 'بدون عنوان'));
+        const status = el('div', { class: 'card-status' }, listing.isVerified ? '📸 موثق' : 'نشط');
+        header.appendChild(status);
+        card.appendChild(header);
+
+        const body = el('div', { class: 'card-body' });
+
+        const price = el('div', { class: 'stat' });
+        price.appendChild(el('span', { class: 'stat-label' }, 'السعر:'));
+        price.appendChild(el('span', { class: 'stat-value' }, `${(Number(listing.price) || 0).toLocaleString('ar-DZ')} دج`));
+        body.appendChild(price);
+
+        const city = el('div', { class: 'stat' });
+        city.appendChild(el('span', { class: 'stat-label' }, 'المدينة:'));
+        city.appendChild(el('span', { class: 'stat-value' }, listing.city || '-'));
+        body.appendChild(city);
+
+        const type = el('div', { class: 'stat' });
+        type.appendChild(el('span', { class: 'stat-label' }, 'النوع:'));
+        type.appendChild(el('span', { class: 'stat-value' }, listing.type || '-'));
+        body.appendChild(type);
+
+        const buttons = el('div', { class: 'card-buttons' });
+        const editBtn = el('button', { class: 'btn-small' }, 'تعديل');
+        editBtn.addEventListener('click', () => {
+          const url = new URL('./create-listing.html', window.location.href);
+          url.searchParams.set('edit', listing.id);
+          window.location.href = url.toString();
+        });
+        const delBtn = el('button', { class: 'btn-small btn-danger' }, 'حذف');
+        delBtn.addEventListener('click', () => deleteListing(listing.id));
+        buttons.appendChild(editBtn);
+        buttons.appendChild(delBtn);
+        body.appendChild(buttons);
+
+        card.appendChild(body);
+        container.appendChild(card);
+      });
+    } catch (error) {
+      console.error('Error loading listings:', error);
+    }
+  }
+
+  async function loadMessages() {
+    try {
+      const snap = await getDocs(query(
+        collection(db, 'messages'),
+        where('recipientId', '==', currentUser.uid),
+        orderBy('createdAt', 'desc'),
+        limit(20)
+      ));
+
+      document.getElementById('totalMessages').textContent = snap.size;
+
+      const container = document.getElementById('messagesContainer');
+      container.textContent = '';
+
+      if (snap.empty) {
+        document.getElementById('emptyMessages').style.display = 'block';
+        return;
+      }
+
+      snap.forEach(d => {
+        const data = d.data();
+        const item = el('div', { class: 'message-item' });
+
+        const header = el('div', { class: 'message-header' });
+        header.appendChild(el('span', { class: 'message-from' }, data.senderName || 'زائر'));
+
+        let timeText = '';
+        if (data.createdAt?.toDate) {
+          timeText = data.createdAt.toDate().toLocaleDateString('ar-DZ');
+        }
+        header.appendChild(el('span', { class: 'message-time' }, timeText));
+        item.appendChild(header);
+
+        item.appendChild(el('div', { class: 'message-content' }, data.message || ''));
+
+        const phone = el('div', { style: 'font-size: 12px; color: #64748b;' }, `📞 ${data.senderPhone || 'بدون رقم'}`);
+        item.appendChild(phone);
+
+        container.appendChild(item);
+      });
+    } catch (error) {
+      console.error('Error loading messages:', error);
+    }
+  }
+
+  async function deleteListing(listingId) {
+    const ok = await window.__confirmDialog({
+      title: 'حذف الإعلان',
+      message: 'هل أنت متأكد من حذف هذا الإعلان؟ لا يمكن التراجع.',
+      confirmText: 'حذف',
+      cancelText: 'إلغاء',
+      danger: true
+    });
+    if (!ok) return;
+    try {
+      // جلب الإعلان أولاً لتنظيف Storage
+      const listingSnap = await getDoc(doc(db, 'listings', listingId));
+      const listing = listingSnap.data();
+
+      await deleteDoc(doc(db, 'listings', listingId));
+
+      // تنظيف الصورة من Storage
+      if (listing?.image && listing.image.includes('firebasestorage')) {
+        try {
+          const imgRef = ref(storage, listing.image);
+          await deleteObject(imgRef);
+        } catch (e) {
+          console.warn('Could not delete image:', e);
+        }
+      }
+
+      // تحديث عداد المستخدم
+      const userRef = doc(db, 'users', currentUser.uid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        await updateDoc(userRef, { listingsCount: increment(-1) });
+      }
+
+      window.alert('✅ تم حذف الإعلان');
+      loadListings();
+      loadUserData();
+    } catch (error) {
+      console.error(error);
+      window.alert('❌ حدث خطأ في الحذف');
+    }
+  }
+
+  // ── Tabs (بدل event.target الـ global) ──
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.getElementById(target).classList.add('active');
+      tab.classList.add('active');
+    });
+  });
+
+  // ── Logout ──
+  document.getElementById('logoutBtn').addEventListener('click', () => logout());
+
+  // ── Verify button ──
+  const verifyBtn = document.getElementById('verifyBtn');
+  if (verifyBtn) {
+    verifyBtn.addEventListener('click', async () => {
+      const status = document.getElementById('verificationStatus').textContent.trim();
+      if (status.includes('VIP')) {
+        await window.__confirmDialog({
+          title: 'أنت موثّق بالفعل',
+          message: 'حسابك VIP. استمتع بمزايا النشر غير المحدود.',
+          confirmText: 'حسناً',
+          cancelText: 'إخفاء'
+        });
+        return;
+      }
+
+      const ok = await window.__confirmDialog({
+        title: 'توثيق الحساب',
+        message: 'للتوثيق: انشر إعلانك مع صورة من الكاميرا + GPS. سيتم ترقيتك لـ VIP تلقائياً مع نشر غير محدود وشارة موثّق 📸.',
+        confirmText: 'انشر إعلاناً الآن',
+        cancelText: 'لاحقاً'
+      });
+      if (ok) window.location.href = 'create-listing.html';
+    });
+  }
+
+  // ── FAB ──
+  document.getElementById('fabAdd').addEventListener('click', () => {
+    window.location.href = 'create-listing.html';
+  });
+
+  // ── Bottom nav ──
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const target = item.dataset.nav;
+      if (!target) return;
+      const tabBtn = document.querySelector(`.tab[data-tab="${target}"]`);
+      if (tabBtn) tabBtn.click();
+    });
+  });
+</script>
+
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "ekrili-clean",
+  "version": "3.0.0",
+  "description": "أكريلي - منصة الإعلانات الذكية للجزائر",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node tests/security.test.js",
+    "test:watch": "node --watch tests/security.test.js",
+    "serve": "npx serve . -l 5500",
+    "dev": "npx serve . -l 5500"
+  },
+  "keywords": [
+    "algeria",
+    "ads",
+    "pwa",
+    "firebase",
+    "firestore"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

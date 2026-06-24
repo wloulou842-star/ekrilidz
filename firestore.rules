@@ -1,0 +1,100 @@
+rules_version = '2';
+
+// Firestore Security Rules for Ekrilidz
+// مبدأ: القراءة العامة للإعلانات، الكتابة للمستخدمين المصادقين فقط،
+// التعديل/الحذف لمالك المورد فقط.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper functions ──
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // حد 2 إعلانات للحسابات العادية
+    function isUnderFreeQuota(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.listingsCount < 2;
+    }
+
+    function isVip(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.vip == true;
+    }
+
+    // ── Listings ──
+    match /listings/{listingId} {
+
+      // القراءة عامة (الإعلانات ظاهرة للكل)
+      allow read: if true;
+
+      // الإنشاء: لازم يكون مسجّل، والمالك = نفسه،
+      // ولازم يحترم quota (2) أو يكون VIP
+      allow create: if isSignedIn()
+        && request.resource.data.hostId == request.auth.uid
+        && (isVip(request.auth.uid) || isUnderFreeQuota(request.auth.uid))
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.price <= 1000000000
+        // searchTerms للبحث: array of strings، 10 عناصر بحد أقصى
+        && (!('searchTerms' in request.resource.data)
+            || (request.resource.data.searchTerms is list
+                && request.resource.data.searchTerms.size() <= 10));
+
+      // التعديل/الحذف: للمالك فقط
+      allow update, delete: if isSignedIn()
+        && resource.data.hostId == request.auth.uid;
+    }
+
+    // ── Users ──
+    match /users/{userId} {
+      // قراءة بروفايلك أنت فقط
+      allow read: if isOwner(userId);
+
+      // إنشاء بروفايلك عند أول تسجيل
+      allow create: if isOwner(userId);
+
+      // تعديل بروفايلك
+      allow update: if isOwner(userId)
+        && request.resource.data.email == resource.data.email; // ما يغيّرش إيميله
+
+      // لا حذف
+      allow delete: if false;
+
+      // ── المفضلة (subcollection) ──
+      match /favorites/{listingId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    // ── Messages (نظام المراسلة) ──
+    match /messages/{messageId} {
+      // المرسل أو المستقبل يقرأ
+      allow read: if isSignedIn()
+        && (resource.data.senderId == request.auth.uid
+         || resource.data.recipientId == request.auth.uid);
+
+      // المرسل فقط يقدر ينشئ، ولازم هو فعلاً المرسل
+      allow create: if isSignedIn()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.recipientId != request.auth.uid
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000;
+
+      // ما حد يعدّل أو يحذف رسالة
+      allow update, delete: if false;
+    }
+
+    // ── أي مجموعة أخرى ممنوعة افتراضياً ──
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

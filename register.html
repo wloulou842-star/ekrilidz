@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اكريلي - إنشاء حساب جديد</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  body{
+    display:flex;flex-direction:column;align-items:center;
+    justify-content:center;padding:20px;
+    background-image:
+      radial-gradient(ellipse at top, rgba(40,167,69,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(212,175,55,0.05) 0%, transparent 60%);
+  }
+  .reg-box{
+    width:100%;max-width:420px;
+    background:var(--glass);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl);
+    padding:32px 26px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  }
+  .logo{text-align:center;margin-bottom:22px;}
+  .logo-arabic{font-size:38px;line-height:1;margin-bottom:4px;}
+  .logo-tagline{font-size:12px;color:rgba(255,255,255,0.4);margin-top:6px;}
+
+  .field{position:relative;margin-bottom:12px;}
+  .field i{
+    position:absolute;right:14px;top:50%;
+    transform:translateY(-50%);
+    color:rgba(255,255,255,0.3);font-size:14px;
+  }
+  .field input{
+    width:100%;
+    padding:13px 42px 13px 16px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:12px;
+    color:#fff;font-family:'Cairo',sans-serif;
+    font-size:14px;outline:none;transition:0.3s;
+  }
+  .field input:focus{
+    border-color:var(--green);
+    background:rgba(40,167,69,0.08);
+    box-shadow:0 0 15px rgba(40,167,69,0.15);
+  }
+  .field input::placeholder{color:rgba(255,255,255,0.25);}
+  .field input:invalid:not(:placeholder-shown){border-color:#ef4444;}
+
+  .field-hint{
+    font-size:11px;color:rgba(255,255,255,0.4);
+    margin-top:4px;margin-right:14px;
+  }
+  .field-hint.ok{color:#4ade80;}
+
+  .terms{
+    display:flex;align-items:flex-start;gap:8px;
+    margin:14px 0;
+    font-size:12px;color:rgba(255,255,255,0.6);
+    line-height:1.5;
+  }
+  .terms input{margin-top:2px;accent-color:var(--green);}
+  .terms a{color:var(--gold);text-decoration:underline;cursor:pointer;}
+
+  .btn-register{
+    width:100%;padding:14px;
+    background:linear-gradient(135deg,#28a745,#1e7e34);
+    border:none;border-radius:12px;color:#fff;
+    font-family:'Cairo',sans-serif;font-size:16px;
+    font-weight:700;cursor:pointer;transition:0.3s;
+    box-shadow:0 6px 20px rgba(40,167,69,0.3);
+    margin-bottom:12px;
+  }
+  .btn-register:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(40,167,69,0.4);}
+  .btn-register:disabled{opacity:0.5;cursor:not-allowed;}
+
+  .divider{
+    text-align:center;color:rgba(255,255,255,0.25);
+    font-size:13px;margin-bottom:12px;position:relative;
+  }
+  .divider::before,.divider::after{
+    content:'';position:absolute;top:50%;
+    width:42%;height:1px;background:rgba(255,255,255,0.1);
+  }
+  .divider::before{right:0;}
+  .divider::after{left:0;}
+
+  .btn-login-link{
+    width:100%;padding:13px;
+    background:transparent;
+    border:1px solid var(--gold);border-radius:12px;
+    color:var(--gold);
+    font-family:'Cairo',sans-serif;font-size:15px;
+    font-weight:700;cursor:pointer;transition:0.3s;
+  }
+  .btn-login-link:hover{background:rgba(212,175,55,0.1);}
+
+  .msg{
+    padding:10px 14px;border-radius:10px;
+    font-size:13px;margin-bottom:12px;display:none;
+  }
+  .msg.err{background:rgba(220,53,69,0.15);border:1px solid rgba(220,53,69,0.4);color:#ff8a8a;}
+  .msg.ok{background:rgba(40,167,69,0.15);border:1px solid rgba(40,167,69,0.4);color:#7dffaa;}
+  .msg.show{display:block;}
+
+  .strength-bar{
+    height:4px;border-radius:2px;background:rgba(255,255,255,0.1);
+    margin-top:6px;overflow:hidden;
+  }
+  .strength-bar-fill{
+    height:100%;width:0;transition:0.3s;
+    background:var(--green);
+  }
+</style>
+</head>
+<body>
+
+<div class="reg-box">
+  <div class="logo">
+    <div class="logo-arabic gradient-text">انضم لأكريلي 🍃</div>
+    <div class="logo-tagline">أنشئ حسابك وابدأ النشر مجاناً</div>
+  </div>
+
+  <div class="msg err" id="errMsg"></div>
+  <div class="msg ok" id="okMsg"></div>
+
+  <div class="field">
+    <i class="fa-solid fa-user"></i>
+    <input type="text" id="name" placeholder="الاسم الكامل" autocomplete="name" required minlength="2" maxlength="50"/>
+  </div>
+
+  <div class="field">
+    <i class="fa-solid fa-envelope"></i>
+    <input type="email" id="email" placeholder="البريد الإلكتروني" autocomplete="email" required/>
+  </div>
+
+  <div class="field">
+    <i class="fa-solid fa-phone"></i>
+    <input type="tel" id="phone" placeholder="رقم الهاتف (اختياري)" autocomplete="tel" pattern="[0-9+\s\-]{8,15}"/>
+  </div>
+
+  <div class="field">
+    <i class="fa-solid fa-lock"></i>
+    <input type="password" id="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password" required minlength="6"/>
+    <div class="strength-bar"><div class="strength-bar-fill" id="strengthFill"></div></div>
+  </div>
+
+  <div class="field">
+    <i class="fa-solid fa-lock"></i>
+    <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" autocomplete="new-password" required minlength="6"/>
+  </div>
+
+  <label class="terms">
+    <input type="checkbox" id="agreeTerms" required/>
+    <span>
+      أوافق على
+      <a data-doc="terms" class="legal-link" style="color:var(--gold);text-decoration:underline;cursor:pointer;">شروط الاستخدام</a>
+      و
+      <a data-doc="privacy" class="legal-link" style="color:var(--gold);text-decoration:underline;cursor:pointer;">سياسة الخصوصية</a>
+    </span>
+  </label>
+
+  <button class="btn-register" id="regBtn">إنشاء الحساب</button>
+
+  <div class="divider">لديك حساب؟</div>
+
+  <button class="btn-login-link" onclick="window.location.href='login.html'">
+    تسجيل الدخول
+  </button>
+</div>
+
+<script type="module">
+import { auth, db } from "./js/firebase-init.js";
+import { createUserWithEmailAndPassword, updateProfile, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { initUXHelpers } from "./js/ux-helpers.js";
+
+initUXHelpers();
+
+const errEl = document.getElementById('errMsg');
+const okEl = document.getElementById('okMsg');
+const btn = document.getElementById('regBtn');
+const pwInput = document.getElementById('password');
+const strengthFill = document.getElementById('strengthFill');
+
+function showError(msg) { errEl.textContent = msg; errEl.classList.add('show'); okEl.classList.remove('show'); }
+function showOk(msg) { okEl.textContent = msg; okEl.classList.add('show'); errEl.classList.remove('show'); }
+
+// ── Password strength meter ──
+pwInput.addEventListener('input', () => {
+  const v = pwInput.value;
+  let score = 0;
+  if (v.length >= 6) score++;
+  if (v.length >= 10) score++;
+  if (/[A-Z]/.test(v) && /[a-z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+
+  const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#28a745'];
+  strengthFill.style.width = `${(score / 5) * 100}%`;
+  strengthFill.style.background = colors[Math.max(0, score - 1)];
+});
+
+// ── Submit ──
+btn.addEventListener('click', async () => {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const password = document.getElementById('password').value;
+  const confirm = document.getElementById('confirmPassword').value;
+  const agreed = document.getElementById('agreeTerms').checked;
+
+  // Validation
+  if (!name || name.length < 2) { showError('❌ أدخل اسمك الكامل'); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('❌ بريد إلكتروني غير صحيح'); return; }
+  if (!password || password.length < 6) { showError('❌ كلمة المرور قصيرة (6 أحرف على الأقل)'); return; }
+  if (password !== confirm) { showError('❌ كلمتا المرور غير متطابقتين'); return; }
+  if (phone && !/^[0-9+\s\-]{8,15}$/.test(phone)) { showError('❌ رقم الهاتف غير صحيح'); return; }
+  if (!agreed) { showError('⚠️ يجب الموافقة على الشروط'); return; }
+
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري إنشاء الحساب...';
+
+  try {
+    // 1. أنشئ المستخدم في Firebase Auth
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+    // 2. حدّث displayName
+    await updateProfile(cred.user, { displayName: name });
+
+    // 3. أنشئ وثيقة المستخدم في Firestore
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      name: name,
+      email: email,
+      phone: phone || null,
+      listingsCount: 0,
+      vip: false,
+      verified: false,
+      createdAt: serverTimestamp()
+    });
+
+    showOk('✅ تم إنشاء الحساب! جاري التحويل...');
+    setTimeout(() => window.location.href = 'index.html', 1500);
+  } catch (e) {
+    const msgs = {
+      'auth/email-already-in-use': '❌ هذا البريد مستخدم من قبل',
+      'auth/invalid-email': '❌ بريد إلكتروني غير صحيح',
+      'auth/weak-password': '❌ كلمة المرور ضعيفة',
+      'auth/operation-not-allowed': '⚠️ التسجيل معطّل مؤقتاً',
+    };
+    showError(msgs[e.code] || '❌ خطأ: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إنشاء الحساب';
+  }
+});
+
+// ── لو مسجّل، وجّهه ──
+onAuthStateChanged(auth, (user) => {
+  if (user) window.location.href = 'index.html';
+});
+
+// ── Enter key submit ──
+document.querySelectorAll('input').forEach(input => {
+  input.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') btn.click();
+  });
+});
+
+// ── Legal docs modal ──
+const LEGAL_DOCS = {
+  terms: {
+    title: 'شروط الاستخدام',
+    content: `<h4>1. القبول بالشروط</h4>
+    <p>بإنشاء حساب في أكريلي، توافق على الالتزام بهذه الشروط.</p>
+    <h4>2. المحتوى المسموح</h4>
+    <p>يجب أن يكون المحتوى قانونياً ولا يحتوي على مواد مضللة أو مسيئة أو مخالفة للقانون الجزائري.</p>
+    <h4>3. الحساب المجاني</h4>
+    <p>الحسابات المجانية مسموح لها بنشر 2 إعلانات. للتوسع، وثّق حسابك (VIP مجاني عبر الكاميرا + GPS).</p>
+    <h4>4. الملكية الفكرية</h4>
+    <p>أنت مسؤول عن الصور والمحتوى الذي تنشره. لا تنشر محتوى محمي بحقوق ملكية فكرية للغير.</p>
+    <h4>5. إنهاء الحساب</h4>
+    <p>يحق لنا تعليق أو حذف الحسابات التي تنتهك الشروط.</p>
+    <h4>6. التعديلات</h4>
+    <p>قد نحدّث هذه الشروط. سنخطرك بالتغييرات الجوهرية عبر البريد.</p>`
+  },
+  privacy: {
+    title: 'سياسة الخصوصية',
+    content: `<h4>1. البيانات التي نجمعها</h4>
+    <p>البريد الإلكتروني، الاسم، رقم الهاتف (اختياري)، الموقع الجغرافي (للإعلانات الموثقة فقط).</p>
+    <h4>2. كيف نستخدمها</h4>
+    <p>لإدارة حسابك، عرض إعلاناتك، وتسهيل التواصل بين المستخدمين.</p>
+    <h4>3. من يرى بياناتك</h4>
+    <p>المعلنون الآخرون يرون اسمك ورقم هاتفك فقط عند التواصل معك. لا نبيع بياناتك لأطراف ثالثة.</p>
+    <h4>4. الأمان</h4>
+    <p>نستخدم Firebase (Google) مع تشفير SSL وقواعد أمان صارمة. لا أحد غيرك يستطيع تعديل بياناتك.</p>
+    <h4>5. حذف الحساب</h4>
+    <p>يمكنك طلب حذف حسابك وبياناتك نهائياً في أي وقت عبر إعدادات الحساب.</p>
+    <h4>6. ملفات تعريف الارتباط (Cookies)</h4>
+    <p>نستخدم cookies وlocalStorage لحفظ جلسة تسجيل الدخول فقط. لا نستخدمها للتتبع.</p>`
+  }
+};
+
+function showLegalDoc(type) {
+  const doc = LEGAL_DOCS[type];
+  if (!doc) return;
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;';
+
+  const box = document.createElement('div');
+  box.style.cssText = 'width:100%;max-width:520px;max-height:80vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:24px;';
+
+  const close = () => overlay.remove();
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', function escHandler(e) {
+    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', escHandler); }
+  });
+
+  const title = document.createElement('h3');
+  title.style.cssText = 'color:var(--gold);font-size:18px;margin-bottom:14px;font-weight:700;';
+  title.textContent = doc.title;
+  box.appendChild(title);
+
+  const content = document.createElement('div');
+  content.style.cssText = 'color:rgba(255,255,255,0.8);font-size:13px;line-height:1.7;margin-bottom:16px;';
+  content.innerHTML = doc.content;
+  // sanitize inline: لا يوجد user data لكن احتياطياً
+  box.appendChild(content);
+
+  const closeBtn = document.createElement('button');
+  closeBtn.textContent = 'إغلاق';
+  closeBtn.style.cssText = 'width:100%;padding:11px;background:linear-gradient(135deg,var(--green),var(--green-dark));border:none;color:#fff;border-radius:10px;font-family:Cairo,sans-serif;font-size:14px;font-weight:700;cursor:pointer;';
+  closeBtn.addEventListener('click', close);
+  box.appendChild(closeBtn);
+
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+}
+
+document.querySelectorAll('.legal-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    showLegalDoc(link.dataset.doc);
+  });
+});
+</script>
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+/* theme.css - الثيم الموحّد لكل صفحات أكريلي
+   استخدمه كـ <link rel="stylesheet" href="css/theme.css"> */
+
+:root {
+  /* الألوان */
+  --bg: #040d06;
+  --card: #0b1d12;
+  --green: #28a745;
+  --green-dark: #1e7e34;
+  --gold: #d4af37;
+  --text: #e0e0e0;
+  --muted: rgba(255, 255, 255, 0.5);
+
+  /* Glass / Borders */
+  --glass: rgba(11, 29, 18, 0.75);
+  --glass-strong: rgba(11, 29, 18, 0.85);
+  --border: rgba(212, 175, 55, 0.2);
+  --border-strong: rgba(212, 175, 55, 0.4);
+
+  /* أحجام */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-green: 0 4px 15px rgba(40, 167, 69, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* الخطوط */
+  --font-stack: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-stack);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ── Components ── */
+.glass-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  box-shadow: var(--shadow-green);
+  transition: 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-gold {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  font-weight: 700;
+  transition: 0.3s;
+}
+.btn-gold:hover { background: rgba(212, 175, 55, 0.1); }
+
+.gradient-text {
+  background: linear-gradient(135deg, #4cdb7a, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+.input-base {
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  color: #fff;
+  font-family: var(--font-stack);
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+.input-base:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 15px rgba(40, 167, 69, 0.15);
+}
+.input-base::placeholder { color: rgba(255, 255, 255, 0.25); }

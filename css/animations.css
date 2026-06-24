@@ -1,0 +1,222 @@
+/* animations.css - تحسينات UX (انتقالات وتأثيرات) */
+
+:root {
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 0.15s;
+  --dur: 0.3s;
+  --dur-slow: 0.5s;
+}
+
+/* ── Keyframes ── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes slideRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(40, 167, 69, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(40, 167, 69, 0.6); }
+}
+
+/* ── Utility classes ── */
+.fade-in { animation: fadeIn var(--dur) var(--ease); }
+.fade-in-up { animation: fadeInUp var(--dur) var(--ease-out); }
+.fade-in-down { animation: fadeInDown var(--dur) var(--ease-out); }
+.scale-in { animation: scaleIn var(--dur) var(--ease-spring); }
+.slide-up { animation: slideUp var(--dur) var(--ease-out); }
+.bounce { animation: bounce 1s var(--ease) infinite; }
+.glow { animation: glow 2s var(--ease) infinite; }
+
+/* ── Skeleton loaders (لـ loading states) ── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+.skeleton-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 220px;
+}
+.skeleton-card .skeleton-img {
+  height: 130px;
+  width: 100%;
+}
+.skeleton-card .skeleton-line {
+  height: 12px;
+  margin: 10px;
+  width: 70%;
+}
+.skeleton-card .skeleton-line.short { width: 40%; }
+
+/* ── Page transitions (للـ SPA-like feel) ── */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    animation: fadeIn var(--dur) var(--ease);
+  }
+}
+
+/* ── Touch feedback (للأجهزة اللمسية) ── */
+@media (hover: none) and (pointer: coarse) {
+  .listing-card:active,
+  .cat-item:active,
+  .menu-item:active,
+  .btn-primary:active,
+  button:active {
+    transform: scale(0.97);
+    transition: transform 0.1s;
+  }
+}
+
+/* ── Smooth scroll ── */
+html { scroll-behavior: smooth; }
+
+/* ── Toast notifications ── */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 20px;
+  z-index: 100000;
+  font-family: var(--font-stack);
+  font-size: 14px;
+  color: #fff;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: all 0.3s var(--ease-spring);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 90%;
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+.toast.success { border-color: var(--green); }
+.toast.success i { color: var(--green); }
+.toast.error { border-color: #ef4444; }
+.toast.error i { color: #ef4444; }
+.toast.warn { border-color: var(--gold); }
+.toast.warn i { color: var(--gold); }
+
+/* ── Ripple effect للأزرار ── */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple-anim 0.6s var(--ease-out);
+}
+@keyframes ripple-anim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ── FAB pulse (للإعلان الجديد) ── */
+.nav-add {
+  position: relative;
+}
+.nav-add::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+  animation: ping 2s var(--ease) infinite;
+  z-index: -1;
+  opacity: 0;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ── Card hover enhancements ── */
+.listing-card {
+  will-change: transform;
+}
+.listing-card:active {
+  transform: scale(0.98);
+}
+
+/* ── Better focus states (accessibility) ── */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ── Print styles ── */
+@media print {
+  .header, .bottom-nav, .fab, .pwa-banner { display: none !important; }
+  body { background: white; color: black; }
+}
+
+/* ── Accessibility: reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

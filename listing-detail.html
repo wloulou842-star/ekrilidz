@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اكريلي - تفاصيل الإعلان</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  body { padding-bottom: 100px; }
+
+  .header{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    background:rgba(4,13,6,0.95);
+    backdrop-filter:blur(10px);
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid var(--border);
+  }
+  .back-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#aaa;font-size:14px;
+  }
+  .back-btn:hover{background:rgba(40,167,69,0.15);color:var(--green);}
+  .header-title{font-size:18px;font-weight:700;color:#fff;flex:1;}
+  .share-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#aaa;font-size:14px;
+  }
+
+  .hero-img{
+    width:100%;height:280px;
+    object-fit:cover;
+    background:#0b2a15;
+    display:block;
+  }
+
+  .container{
+    padding:16px;
+    max-width:800px;
+    margin:0 auto;
+  }
+
+  .badges-row{
+    display:flex;gap:6px;flex-wrap:wrap;
+    margin-bottom:10px;
+  }
+  .badge{
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:8px;
+    font-size:11px;
+    font-weight:700;
+    background:rgba(40,167,69,0.15);
+    color:var(--green);
+    border:1px solid rgba(40,167,69,0.3);
+  }
+  .badge.gold{background:rgba(212,175,55,0.15);color:var(--gold);border-color:rgba(212,175,55,0.3);}
+
+  .title{
+    font-size:22px;font-weight:900;color:#fff;
+    line-height:1.3;margin-bottom:8px;
+  }
+  .location{
+    font-size:13px;color:rgba(255,255,255,0.55);
+    display:flex;align-items:center;gap:5px;margin-bottom:14px;
+  }
+  .location i{color:var(--green);}
+
+  .price-box{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:16px;
+    margin-bottom:16px;
+  }
+  .price-label{font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:4px;}
+  .price{
+    font-size:28px;font-weight:900;
+    color:var(--gold);
+  }
+  .price-period{font-size:13px;color:rgba(255,255,255,0.5);margin-right:6px;}
+
+  .section{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:16px;
+    margin-bottom:14px;
+  }
+  .section-title{
+    font-size:14px;font-weight:700;color:#fff;
+    margin-bottom:10px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title i{color:var(--gold);}
+
+  .desc{
+    color:rgba(255,255,255,0.8);
+    font-size:14px;
+    line-height:1.7;
+    white-space:pre-wrap;
+    word-wrap:break-word;
+  }
+
+  .info-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+  }
+  .info-item{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.05);
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .info-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:3px;}
+  .info-value{font-size:14px;color:#fff;font-weight:600;}
+
+  .owner-card{
+    display:flex;align-items:center;gap:12px;
+  }
+  .owner-avatar{
+    width:48px;height:48px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--green), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:900;color:#fff;
+    flex-shrink:0;
+  }
+  .owner-info{flex:1;}
+  .owner-name{font-size:14px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .owner-meta{font-size:11px;color:rgba(255,255,255,0.5);}
+  .verified-tag{
+    display:inline-block;
+    font-size:10px;
+    background:rgba(40,167,69,0.2);
+    color:#4ade80;
+    padding:2px 6px;
+    border-radius:4px;
+    margin-right:4px;
+  }
+
+  .bottom-actions{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:rgba(4,13,6,0.97);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--border);
+    padding:12px 16px;
+    display:flex;
+    gap:10px;
+    z-index:99;
+  }
+  .action-btn{
+    flex:1;
+    padding:13px;
+    border-radius:var(--radius);
+    border:none;
+    font-family:'Cairo',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    transition:0.3s;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn-fav{
+    flex:0 0 50px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    color:#aaa;
+    font-size:18px;
+  }
+  .btn-fav.active{color:#ef4444;}
+  .btn-call{
+    background:linear-gradient(135deg, var(--green), var(--green-dark));
+    color:#fff;
+  }
+  .btn-call:disabled{opacity:0.5;cursor:not-allowed;}
+
+  /* Modal */
+  .modal{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(5px);
+    display:none;
+    align-items:center;justify-content:center;
+    z-index:200;
+    padding:20px;
+  }
+  .modal.show{display:flex;}
+  .modal-box{
+    width:100%;max-width:400px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl);
+    padding:24px;
+  }
+  .modal-title{
+    font-size:18px;font-weight:700;color:#fff;margin-bottom:14px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .modal-close{
+    background:none;border:none;color:var(--muted);
+    font-size:20px;cursor:pointer;
+  }
+  .modal textarea{
+    width:100%;
+    min-height:120px;
+    padding:12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    font-size:14px;
+    outline:none;
+    resize:vertical;
+  }
+  .modal textarea:focus{border-color:var(--green);}
+  .modal-send{
+    width:100%;margin-top:12px;
+    padding:12px;
+    background:linear-gradient(135deg, var(--green), var(--green-dark));
+    border:none;border-radius:10px;
+    color:#fff;font-family:'Cairo',sans-serif;
+    font-size:15px;font-weight:700;
+    cursor:pointer;
+  }
+  .modal-send:disabled{opacity:0.5;cursor:not-allowed;}
+
+  .loader{
+    text-align:center;padding:60px 20px;
+    color:var(--muted);
+  }
+  .loader i{font-size:36px;margin-bottom:12px;display:block;animation:spin 1s linear infinite;}
+  @keyframes spin{100%{transform:rotate(360deg);}}
+
+  /* MAP */
+  .map-section{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:0;
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .map-header{
+    padding:14px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    display:flex;align-items:center;gap:8px;
+  }
+  .map-header-title{font-size:14px;font-weight:700;color:#fff;flex:1;}
+  #listingMap{
+    width:100%;height:240px;
+    background:#0b2a15;
+  }
+  .map-empty{
+    padding:30px 16px;
+    text-align:center;
+    color:rgba(255,255,255,0.4);
+    font-size:13px;
+  }
+  .map-empty i{font-size:32px;margin-bottom:10px;display:block;opacity:0.4;}
+  .leaflet-popup-content-wrapper{
+    background:var(--card) !important;
+    color:#fff !important;
+    border-radius:10px !important;
+  }
+  .leaflet-popup-tip{background:var(--card) !important;}
+  .leaflet-popup-content{
+    font-family:'Cairo',sans-serif;
+    font-size:12px;
+    margin:8px 12px;
+  }
+  .leaflet-popup-content strong{color:var(--gold);display:block;margin-bottom:4px;}
+
+  .custom-marker{
+    background:transparent;
+    border:none;
+  }
+  .marker-pin{
+    width:36px;height:36px;
+    background:linear-gradient(135deg, var(--green), var(--gold));
+    border-radius:50% 50% 50% 0;
+    transform:rotate(-45deg);
+    border:3px solid #fff;
+    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .marker-pin i{
+    transform:rotate(45deg);
+    color:#fff;
+    font-size:14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-right"></i></div>
+  <div class="header-title">تفاصيل الإعلان</div>
+  <div class="share-btn" id="shareBtn"><i class="fa-solid fa-share-nodes"></i></div>
+</div>
+
+<div id="content">
+  <div class="loader">
+    <i class="fa-solid fa-circle-notch"></i>
+    جاري التحميل...
+  </div>
+</div>
+
+<!-- Contact Modal -->
+<div class="modal" id="contactModal">
+  <div class="modal-box">
+    <div class="modal-title">
+      <span>📩 إرسال رسالة</span>
+      <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <textarea id="messageText" placeholder="اكتب رسالتك للمعلن... (مثال: لا تزال هذه الشقة متاحة؟)" maxlength="2000"></textarea>
+    <button class="modal-send" id="sendBtn">إرسال</button>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db } from "./js/firebase-init.js";
+import { doc, getDoc, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { el } from "./js/sanitize.js";
+import { getListingIdFromUrl, goBackOr, cleanupLegacyStorage } from "./js/nav.js";
+
+cleanupLegacyStorage();
+import { HERO_PLACEHOLDER, CARD_PLACEHOLDER } from "./js/placeholder.js";
+import { toast, confirmDialog, initUXHelpers, skeletonCard, staggerIn } from "./js/ux-helpers.js";
+
+// Leaflet (dynamic load to avoid blocking)
+let leafletLoaded = false;
+async function loadLeaflet() {
+  if (leafletLoaded) return;
+  return new Promise((resolve, reject) => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.crossOrigin = '';
+    document.head.appendChild(css);
+
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.crossOrigin = '';
+    script.onload = () => { leafletLoaded = true; resolve(); };
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+}
+
+const listingId = getListingIdFromUrl();
+if (!listingId) {
+  // لا ID → ارجع لقائمة الإعلانات
+  console.warn('No listingId in URL');
+  window.location.href = 'listings.html';
+}
+
+let currentListing = null;
+let ownerData = null;
+let currentUser = null;
+
+onAuthStateChanged(auth, (user) => { currentUser = user; });
+
+document.getElementById('backBtn').addEventListener('click', () => {
+  const params = new URLSearchParams(window.location.search);
+  const from = params.get('from');
+  const backMap = {
+    home: 'index.html',
+    listings: 'listings.html',
+    favorites: 'favorites.html',
+    map: 'listings-map.html',
+    messages: 'messages.html'
+  };
+  goBackOr(backMap[from] || 'listings.html');
+});
+
+// ── Map init ──
+async function initListingMap(lat, lng, title) {
+  try {
+    await loadLeaflet();
+
+    // تأكد إن الـ DOM جاهز
+    setTimeout(() => {
+      const mapEl = document.getElementById('listingMap');
+      if (!mapEl) return;
+
+      const map = L.map(mapEl, {
+        center: [lat, lng],
+        zoom: 15,
+        zoomControl: true,
+        attributionControl: false
+      });
+
+      // Dark theme tiles (CartoDB)
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+
+      // Custom marker
+      const markerIcon = L.divIcon({
+        className: 'custom-marker',
+        html: '<div class="marker-pin"><i class="fa-solid fa-location-dot"></i></div>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 36],
+        popupAnchor: [0, -36]
+      });
+
+      const marker = L.marker([lat, lng], { icon: markerIcon }).addTo(map);
+      marker.bindPopup(`<strong>${(title || 'إعلان').slice(0, 60)}</strong><span>📍 ${lat.toFixed(4)}, ${lng.toFixed(4)}</span>`);
+
+      // زر "فتح في خرائط Google"
+      const OpenInMapsCtrl = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: function() {
+          const div = L.DomUtil.create('div', 'leaflet-bar leaflet-control');
+          const a = L.DomUtil.create('a', '', div);
+          a.href = `https://www.google.com/maps?q=${lat},${lng}`;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.innerHTML = '🗺';
+          a.title = 'فتح في خرائط Google';
+          a.style.cssText = 'width:30px;height:30px;line-height:30px;text-align:center;font-size:16px;';
+          return div;
+        }
+      });
+      map.addControl(new OpenInMapsCtrl());
+    }, 100);
+  } catch (e) {
+    console.warn('Map failed to load:', e);
+    const mapEl = document.getElementById('listingMap');
+    if (mapEl) {
+      mapEl.innerHTML = '<div style="padding:20px;text-align:center;color:rgba(255,255,255,0.4);font-size:12px;">⚠️ تعذّر تحميل الخريطة</div>';
+    }
+  }
+}
+
+// ── Load listing ──async function loadListing() {
+  const content = document.getElementById('content');
+  try {
+    const snap = await getDoc(doc(db, 'listings', listingId));
+    if (!snap.exists()) {
+      content.textContent = '';
+      content.appendChild(renderNotFound());
+      return;
+    }
+    currentListing = { id: snap.id, ...snap.data() };
+
+    // جلب بيانات المالك
+    try {
+      const ownerSnap = await getDoc(doc(db, 'users', currentListing.hostId));
+      if (ownerSnap.exists()) ownerData = ownerSnap.data();
+    } catch (e) { /* owner info optional */ }
+
+    renderListing();
+  } catch (e) {
+    console.error(e);
+    content.textContent = '';
+    content.appendChild(renderError());
+  }
+}
+
+function renderListing() {
+  const d = currentListing;
+  const content = document.getElementById('content');
+  content.textContent = '';
+
+  // Hero image
+  const img = el('img', { class: 'hero-img' });
+  const safeUrl = (d.image && /^https?:\/\//.test(d.image))
+    ? d.image
+    : 'HERO_PLACEHOLDER()';
+  img.src = safeUrl;
+  img.alt = '';
+  img.onerror = () => { img.src = 'HERO_PLACEHOLDER()'; };
+  content.appendChild(img);
+
+  const container = el('div', { class: 'container' });
+
+  // Badges
+  const badges = el('div', { class: 'badges-row' });
+  if (d.isVerified) {
+    badges.appendChild(el('span', { class: 'badge gold' }, '📸 موثق بعدسة المنصة'));
+  }
+  if (d.type) {
+    badges.appendChild(el('span', { class: 'badge' }, d.type));
+  }
+  if (d.paymentType) {
+    const payLabel = { day: 'يومي', month: 'شهري', year: 'سنوي' }[d.paymentType] || d.paymentType;
+    badges.appendChild(el('span', { class: 'badge' }, `💰 ${payLabel}`));
+  }
+  container.appendChild(badges);
+
+  // Title
+  container.appendChild(el('h1', { class: 'title' }, d.title || 'بدون عنوان'));
+
+  // Location
+  const loc = el('div', { class: 'location' });
+  const i = el('i', { class: 'fa-solid fa-location-dot' });
+  loc.appendChild(i);
+  loc.appendChild(document.createTextNode(' ' + (d.city || 'غير محدد')));
+  if (d.lat && d.lng) {
+    const small = el('small', { style: 'margin-right:8px;color:rgba(255,255,255,0.3);' }, '📍 GPS مفعّل');
+    loc.appendChild(small);
+  }
+  container.appendChild(loc);
+
+  // Price
+  const priceBox = el('div', { class: 'price-box' });
+  priceBox.appendChild(el('div', { class: 'price-label' }, 'السعر المطلوب'));
+  const priceRow = el('div', { style: 'display:flex;align-items:baseline;' });
+  priceRow.appendChild(el('span', { class: 'price' }, (Number(d.price) || 0).toLocaleString('ar-DZ')));
+  priceRow.appendChild(el('span', { class: 'price-period' }, ' دج'));
+  if (d.paymentType) {
+    const payLabel = { day: '/ ليلة', month: '/ شهر', year: '/ سنة' }[d.paymentType] || '';
+    priceRow.appendChild(el('span', { class: 'price-period' }, payLabel));
+  }
+  priceBox.appendChild(priceRow);
+  container.appendChild(priceBox);
+
+  // Description
+  if (d.description && d.description.trim()) {
+    const sec = el('div', { class: 'section' });
+    const title = el('div', { class: 'section-title' });
+    const icon = el('i', { class: 'fa-solid fa-align-right' });
+    title.appendChild(icon);
+    title.appendChild(document.createTextNode(' الوصف'));
+    sec.appendChild(title);
+    sec.appendChild(el('div', { class: 'desc' }, d.description));
+    container.appendChild(sec);
+  }
+
+  // Info grid
+  const infoSec = el('div', { class: 'section' });
+  const infoTitle = el('div', { class: 'section-title' });
+  const infoIcon = el('i', { class: 'fa-solid fa-circle-info' });
+  infoTitle.appendChild(infoIcon);
+  infoTitle.appendChild(document.createTextNode(' التفاصيل'));
+  infoSec.appendChild(infoTitle);
+
+  const infoGrid = el('div', { class: 'info-grid' });
+  addInfo(infoGrid, 'التصنيف', d.type || '-');
+  addInfo(infoGrid, 'المدينة', d.city || '-');
+  addInfo(infoGrid, 'الدفع', { day: 'يومي', month: 'شهري', year: 'سنوي' }[d.paymentType] || '-');
+  addInfo(infoGrid, 'الحالة', d.isVerified ? 'موثق VIP' : 'إعلان عادي');
+  if (d.createdAt?.toDate) {
+    addInfo(infoGrid, 'تاريخ النشر', d.createdAt.toDate().toLocaleDateString('ar-DZ'));
+  }
+  infoSec.appendChild(infoGrid);
+  container.appendChild(infoSec);
+
+  // Owner
+  const ownerSec = el('div', { class: 'section' });
+  const ownerTitle = el('div', { class: 'section-title' });
+  const ownerIcon = el('i', { class: 'fa-solid fa-user' });
+  ownerTitle.appendChild(ownerIcon);
+  ownerTitle.appendChild(document.createTextNode(' المعلن'));
+  ownerSec.appendChild(ownerTitle);
+
+  const ownerCard = el('div', { class: 'owner-card' });
+  const initial = (ownerData?.name || 'مستخدم').charAt(0).toUpperCase();
+  ownerCard.appendChild(el('div', { class: 'owner-avatar' }, initial));
+  const ownerInfo = el('div', { class: 'owner-info' });
+  const ownerName = el('div', { class: 'owner-name' }, ownerData?.name || 'مستخدم أكريلي');
+  if (ownerData?.vip) {
+    const vipTag = el('span', { class: 'verified-tag' }, '👑 VIP');
+    ownerName.appendChild(vipTag);
+  }
+  ownerInfo.appendChild(ownerName);
+  ownerInfo.appendChild(el('div', { class: 'owner-meta' }, 'عضو منذ ' + (ownerData?.createdAt?.toDate ? ownerData.createdAt.toDate().toLocaleDateString('ar-DZ') : 'مؤخراً')));
+  ownerCard.appendChild(ownerInfo);
+  ownerSec.appendChild(ownerCard);
+  container.appendChild(ownerSec);
+
+  // ── Map (إذا فيه GPS) ──
+  if (d.lat && d.lng && !isNaN(d.lat) && !isNaN(d.lng)) {
+    const mapSec = el('div', { class: 'map-section' });
+    const mapHeader = el('div', { class: 'map-header' });
+    const mapIcon = el('i', { class: 'fa-solid fa-map-location-dot' });
+    mapIcon.style.color = 'var(--gold)';
+    mapHeader.appendChild(mapIcon);
+    mapHeader.appendChild(el('div', { class: 'map-header-title' }, 'الموقع الجغرافي'));
+    mapSec.appendChild(mapHeader);
+    const mapDiv = el('div', { id: 'listingMap' });
+    mapSec.appendChild(mapDiv);
+    container.appendChild(mapSec);
+
+    // init map async (lazy)
+    initListingMap(d.lat, d.lng, d.title);
+  } else {
+    const mapSec = el('div', { class: 'map-section' });
+    const mapHeader = el('div', { class: 'map-header' });
+    const mapIcon = el('i', { class: 'fa-solid fa-map-location-dot' });
+    mapIcon.style.color = 'var(--gold)';
+    mapHeader.appendChild(mapIcon);
+    mapHeader.appendChild(el('div', { class: 'map-header-title' }, 'الموقع الجغرافي'));
+    mapSec.appendChild(mapHeader);
+    const empty = el('div', { class: 'map-empty' });
+    empty.innerHTML = '<i class="fa-solid fa-map"></i> لم يحدد المعلن الموقع الجغرافي';
+    mapSec.appendChild(empty);
+    container.appendChild(mapSec);
+  }
+
+  // Actions
+  const actions = el('div', { class: 'bottom-actions' });
+  const favBtn = el('button', { class: 'action-btn btn-fav', id: 'favBtn' }, '🤍');
+  favBtn.addEventListener('click', toggleFavorite);
+  actions.appendChild(favBtn);
+
+  const callBtn = el('button', { class: 'action-btn btn-call', id: 'contactBtn' });
+  callBtn.innerHTML = '<i class="fa-solid fa-message"></i> تواصل مع المعلن';
+  callBtn.addEventListener('click', openContactModal);
+  actions.appendChild(callBtn);
+
+  content.appendChild(container);
+  document.body.appendChild(actions);
+
+  // فحص المفضلة
+  checkFavorite();
+}
+
+function addInfo(parent, label, value) {
+  const item = el('div', { class: 'info-item' });
+  item.appendChild(el('div', { class: 'info-label' }, label));
+  item.appendChild(el('div', { class: 'info-value' }, value));
+  parent.appendChild(item);
+}
+
+function renderNotFound() {
+  const e = el('div', { class: 'loader' });
+  e.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+  e.appendChild(el('h3', { style: 'color:#fff;margin-bottom:8px;' }, 'الإعلان غير موجود'));
+  e.appendChild(el('p', { style: 'font-size:13px;' }, 'ربما تم حذفه أو الرابط غير صحيح.'));
+  return e;
+}
+
+function renderError() {
+  const e = el('div', { class: 'loader' });
+  e.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+  e.appendChild(el('h3', { style: 'color:#fff;margin-bottom:8px;' }, 'تعذّر التحميل'));
+  e.appendChild(el('p', { style: 'font-size:13px;' }, 'حاول مجدداً.'));
+  return e;
+}
+
+// ── Favorites ──
+async function checkFavorite() {
+  if (!currentUser) return;
+  try {
+    const { getDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+    const favSnap = await getDoc(doc(db, 'users', currentUser.uid, 'favorites', listingId));
+    const btn = document.getElementById('favBtn');
+    if (btn) {
+      btn.textContent = favSnap.exists() ? '❤️' : '🤍';
+      btn.classList.toggle('active', favSnap.exists());
+    }
+  } catch (e) {}
+}
+
+async function toggleFavorite() {
+  if (!currentUser) {
+    if (confirm('يجب تسجيل الدخول أولاً. هل تريد الذهاب لصفحة الدخول؟')) {
+      window.location.href = 'login.html';
+    }
+    return;
+  }
+  const { setDoc, deleteDoc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+  const favRef = doc(db, 'users', currentUser.uid, 'favorites', listingId);
+  const snap = await getDoc(favRef);
+  const btn = document.getElementById('favBtn');
+  if (snap.exists()) {
+    await deleteDoc(favRef);
+    btn.textContent = '🤍';
+    btn.classList.remove('active');
+  } else {
+    await setDoc(favRef, { createdAt: new Date() });
+    btn.textContent = '❤️';
+    btn.classList.add('active');
+  }
+}
+
+// ── Contact Modal ──
+function openContactModal() {
+  if (!currentUser) {
+    if (confirm('يجب تسجيل الدخول لإرسال رسالة. هل تريد الدخول؟')) {
+      window.location.href = 'login.html';
+    }
+    return;
+  }
+  if (currentUser.uid === currentListing.hostId) {
+    window.alert('هذا إعلانك! لا تستطيع مراسلة نفسك.');
+    return;
+  }
+  document.getElementById('contactModal').classList.add('show');
+  document.getElementById('messageText').value = '';
+  setTimeout(() => document.getElementById('messageText').focus(), 100);
+}
+
+document.getElementById('closeModal').addEventListener('click', () => {
+  document.getElementById('contactModal').classList.remove('show');
+});
+
+document.getElementById('sendBtn').addEventListener('click', async () => {
+  const text = document.getElementById('messageText').value.trim();
+  if (!text) { window.alert('❌ اكتب رسالتك أولاً'); return; }
+  if (text.length > 2000) { window.alert('❌ الرسالة طويلة جداً'); return; }
+
+  const btn = document.getElementById('sendBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري الإرسال...';
+
+  try {
+    await addDoc(collection(db, 'messages'), {
+      senderId: currentUser.uid,
+      senderName: currentUser.displayName || currentUser.email,
+      senderPhone: ownerData?.phone || null,
+      recipientId: currentListing.hostId,
+      listingId: listingId,
+      listingTitle: currentListing.title,
+      message: text,
+      read: false,
+      createdAt: serverTimestamp()
+    });
+
+    window.alert('✅ تم إرسال رسالتك بنجاح!');
+    document.getElementById('contactModal').classList.remove('show');
+  } catch (e) {
+    console.error(e);
+    window.alert('❌ فشل إرسال الرسالة. حاول مجدداً.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'إرسال';
+  }
+});
+
+// ── Share ──
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  const shareData = {
+    title: currentListing?.title || 'إعلان على أكريلي',
+    text: `شاهد هذا الإعلان على أكريلي: ${currentListing?.title || ''}`,
+    url: window.location.href  // الآن يحتوي على ?id=xxx
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); } catch (e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      window.alert('✅ تم نسخ الرابط');
+    } catch (e) {
+      window.alert('شارك الرابط: ' + window.location.href);
+    }
+  }
+});
+
+loadListing();
+
+initUXHelpers();
+</script>
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>

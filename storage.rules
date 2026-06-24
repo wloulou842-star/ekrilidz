@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// Firebase Storage Security Rules for Ekrilidz
+// مبدأ: كل صورة تنتمي لمستخدم، رفع بمساره فقط، حجم محدود.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // صور الإعلانات
+    match /listings/{userId}/{fileName} {
+      // قراءة عامة (الإعلانات ظاهرة للكل)
+      allow read: if true;
+
+      // رفع/تعديل/حذف للمالك فقط
+      allow write: if isOwner(userId)
+        && request.resource.size < 5 * 1024 * 1024  // 5MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // صور بروفايل المستخدم
+    match /users/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isOwner(userId)
+        && request.resource.size < 2 * 1024 * 1024  // 2MB max
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // أي مسار آخر ممنوع
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

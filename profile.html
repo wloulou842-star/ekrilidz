@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اكريلي - حسابي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  body { padding-bottom: 80px; }
+
+  .header{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    background:rgba(4,13,6,0.95);
+    backdrop-filter:blur(10px);
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid var(--border);
+  }
+  .back-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#aaa;font-size:14px;
+  }
+  .header-title{font-size:18px;font-weight:700;color:#fff;flex:1;}
+
+  .container{
+    max-width:600px;
+    margin:0 auto;
+    padding:20px 16px;
+  }
+
+  .profile-card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl);
+    padding:24px;
+    text-align:center;
+    margin-bottom:16px;
+  }
+  .avatar{
+    width:80px;height:80px;
+    border-radius:50%;
+    background:linear-gradient(135deg, var(--green), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:900;color:#fff;
+    margin:0 auto 12px;
+  }
+  .user-name{
+    font-size:20px;font-weight:700;color:#fff;margin-bottom:4px;
+  }
+  .user-email{
+    font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:10px;
+  }
+  .vip-badge{
+    display:inline-block;
+    padding:5px 14px;
+    background:linear-gradient(135deg, var(--gold), #b8941f);
+    color:#040d06;
+    font-size:11px;font-weight:900;
+    border-radius:20px;
+    margin-top:4px;
+  }
+  .normal-badge{
+    display:inline-block;
+    padding:5px 14px;
+    background:rgba(255,255,255,0.05);
+    color:rgba(255,255,255,0.5);
+    font-size:11px;
+    border-radius:20px;
+    margin-top:4px;
+  }
+
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin:16px 0;
+  }
+  .stat-tile{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius);
+    padding:12px 8px;
+    text-align:center;
+  }
+  .stat-num{
+    font-size:22px;font-weight:900;
+    color:var(--gold);
+    margin-bottom:2px;
+  }
+  .stat-label{font-size:11px;color:rgba(255,255,255,0.5);}
+
+  .menu{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    margin-bottom:14px;
+  }
+  .menu-item{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.05);
+    cursor:pointer;
+    transition:0.2s;
+    color:#fff;
+    text-decoration:none;
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item:hover{background:rgba(40,167,69,0.08);}
+  .menu-item i{
+    width:24px;
+    color:var(--gold);
+    font-size:14px;
+  }
+  .menu-item .label{flex:1;font-size:14px;}
+  .menu-item .arrow{color:rgba(255,255,255,0.3);font-size:12px;}
+  .menu-item.danger .arrow{color:#ef4444;}
+  .menu-item.danger i{color:#ef4444;}
+
+  .edit-form{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:16px;
+    margin-bottom:14px;
+    display:none;
+  }
+  .edit-form.show{display:block;}
+  .form-field{margin-bottom:12px;}
+  .form-field label{
+    display:block;font-size:12px;color:rgba(255,255,255,0.6);
+    margin-bottom:4px;
+  }
+  .form-field input{
+    width:100%;
+    padding:10px 12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:10px;
+    color:#fff;
+    font-family:'Cairo',sans-serif;
+    font-size:14px;
+    outline:none;
+  }
+  .form-field input:focus{border-color:var(--green);}
+  .form-actions{
+    display:flex;gap:8px;margin-top:14px;
+  }
+  .form-actions button{
+    flex:1;padding:11px;
+    border:none;border-radius:10px;
+    font-family:'Cairo',sans-serif;font-size:14px;
+    font-weight:700;cursor:pointer;transition:0.3s;
+  }
+  .btn-save{
+    background:linear-gradient(135deg, var(--green), var(--green-dark));
+    color:#fff;
+  }
+  .btn-cancel{
+    background:rgba(255,255,255,0.05);
+    color:rgba(255,255,255,0.7);
+  }
+
+  .msg{padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:12px;display:none;}
+  .msg.err{background:rgba(220,53,69,0.15);border:1px solid rgba(220,53,69,0.4);color:#ff8a8a;}
+  .msg.ok{background:rgba(40,167,69,0.15);border:1px solid rgba(40,167,69,0.4);color:#7dffaa;}
+  .msg.show{display:block;}
+
+  .bottom-nav{
+    position:fixed;bottom:0;width:100%;
+    background:rgba(4,13,6,0.97);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--border);
+    display:flex;justify-content:space-around;
+    align-items:center;
+    padding:10px 0 16px;z-index:100;
+  }
+  .nav-item{
+    display:flex;flex-direction:column;align-items:center;
+    gap:3px;cursor:pointer;color:#556a5c;
+    font-size:10px;transition:0.3s;flex:1;
+  }
+  .nav-item.active,.nav-item:hover{color:var(--gold);}
+  .nav-item i{font-size:18px;}
+  .nav-add{
+    width:48px;height:48px;
+    background:var(--green);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:22px;
+    box-shadow:0 4px 15px rgba(40,167,69,0.4);
+    cursor:pointer;transition:0.3s;
+    margin-top:-14px;border:3px solid var(--bg);
+  }
+  .nav-add:hover{transform:scale(1.1);background:#218838;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-right"></i></div>
+  <div class="header-title">حسابي</div>
+</div>
+
+<div class="container">
+  <div class="msg err" id="errMsg"></div>
+  <div class="msg ok" id="okMsg"></div>
+
+  <div class="profile-card">
+    <div class="avatar" id="avatar">؟</div>
+    <div class="user-name" id="userName">—</div>
+    <div class="user-email" id="userEmail">—</div>
+    <div id="vipTag"></div>
+
+    <div class="stats-row">
+      <div class="stat-tile">
+        <div class="stat-num" id="listingsCount">0</div>
+        <div class="stat-label">إعلاناتي</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="messagesCount">0</div>
+        <div class="stat-label">الرسائل</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-num" id="favoritesCount">0</div>
+        <div class="stat-label">المفضلة</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="edit-form" id="editForm">
+    <h3 style="color:#fff;font-size:15px;margin-bottom:12px;">تعديل البيانات</h3>
+    <div class="form-field">
+      <label>الاسم</label>
+      <input type="text" id="editName" maxlength="50"/>
+    </div>
+    <div class="form-field">
+      <label>رقم الهاتف</label>
+      <input type="tel" id="editPhone" pattern="[0-9+\s\-]{8,15}"/>
+    </div>
+    <div class="form-actions">
+      <button class="btn-cancel" id="cancelEdit">إلغاء</button>
+      <button class="btn-save" id="saveEdit">حفظ</button>
+    </div>
+  </div>
+
+  <div class="menu">
+    <div class="menu-item" id="editProfile">
+      <i class="fa-solid fa-pen-to-square"></i>
+      <span class="label">تعديل البيانات الشخصية</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </div>
+    <a class="menu-item" href="Owner.html">
+      <i class="fa-solid fa-chart-line"></i>
+      <span class="label">لوحة التحكم</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+    <a class="menu-item" href="favorites.html">
+      <i class="fa-solid fa-heart"></i>
+      <span class="label">المفضلة</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+    <a class="menu-item" href="messages.html">
+      <i class="fa-solid fa-message"></i>
+      <span class="label">الرسائل</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+    <a class="menu-item" href="listings.html">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span class="label">تصفح الإعلانات</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </a>
+  </div>
+
+  <div class="menu">
+    <div class="menu-item danger" id="logoutBtn">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span class="label">تسجيل الخروج</span>
+      <i class="fa-solid fa-chevron-left arrow"></i>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" id="navHome">
+    <i class="fa-solid fa-house"></i>
+    <span>الرئيسية</span>
+  </div>
+  <div class="nav-item" id="navFav">
+    <i class="fa-solid fa-heart"></i>
+    <span>المفضلة</span>
+  </div>
+  <div class="nav-add" id="navAdd">
+    <i class="fa-solid fa-plus"></i>
+  </div>
+  <div class="nav-item" id="navMsgs">
+    <i class="fa-solid fa-message"></i>
+    <span>رسائلي</span>
+  </div>
+  <div class="nav-item active" id="navProfile">
+    <i class="fa-solid fa-user"></i>
+    <span>حسابي</span>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db, logout } from "./js/firebase-init.js";
+import { doc, getDoc, updateDoc, collection, query, where, getDocs, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { cleanupLegacyStorage } from "./js/nav.js";
+import { initUXHelpers } from "./js/ux-helpers.js";
+
+cleanupLegacyStorage();
+initUXHelpers();
+
+const errEl = document.getElementById('errMsg');
+const okEl = document.getElementById('okMsg');
+
+function showError(m) { errEl.textContent = m; errEl.classList.add('show'); okEl.classList.remove('show'); }
+function showOk(m) { okEl.textContent = m; okEl.classList.add('show'); errEl.classList.remove('show'); }
+
+let currentUser = null;
+let userData = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = 'login.html';
+    return;
+  }
+  currentUser = user;
+  await loadUser();
+});
+
+async function loadUser() {
+  try {
+    const userSnap = await getDoc(doc(db, 'users', currentUser.uid));
+    userData = userSnap.exists() ? userSnap.data() : {};
+
+    const name = userData.name || currentUser.displayName || 'مستخدم أكريلي';
+    const initial = name.charAt(0).toUpperCase();
+    document.getElementById('avatar').textContent = initial;
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userEmail').textContent = currentUser.email;
+
+    const vipTag = document.getElementById('vipTag');
+    vipTag.textContent = '';
+    if (userData.vip) {
+      vipTag.innerHTML = '<span class="vip-badge">👑 VIP</span>';
+    } else {
+      vipTag.innerHTML = '<span class="normal-badge">عضو عادي</span>';
+    }
+
+    document.getElementById('listingsCount').textContent = userData.listingsCount || 0;
+
+    // عدّ الرسائل والمفضلة
+    const [msgsSnap, favsSnap] = await Promise.all([
+      getDocs(query(collection(db, 'messages'), where('recipientId', '==', currentUser.uid))),
+      getDocs(collection(db, 'users', currentUser.uid, 'favorites'))
+    ]);
+    document.getElementById('messagesCount').textContent = msgsSnap.size;
+    document.getElementById('favoritesCount').textContent = favsSnap.size;
+
+    // عبّي الـ edit form
+    document.getElementById('editName').value = userData.name || '';
+    document.getElementById('editPhone').value = userData.phone || '';
+  } catch (e) {
+    console.error(e);
+    showError('تعذّر تحميل البيانات');
+  }
+}
+
+// ── Edit profile toggle ──
+document.getElementById('editProfile').addEventListener('click', () => {
+  document.getElementById('editForm').classList.toggle('show');
+});
+
+document.getElementById('cancelEdit').addEventListener('click', () => {
+  document.getElementById('editForm').classList.remove('show');
+});
+
+document.getElementById('saveEdit').addEventListener('click', async () => {
+  const name = document.getElementById('editName').value.trim();
+  const phone = document.getElementById('editPhone').value.trim();
+
+  if (!name || name.length < 2) { showError('❌ الاسم قصير جداً'); return; }
+  if (phone && !/^[0-9+\s\-]{8,15}$/.test(phone)) { showError('❌ رقم الهاتف غير صحيح'); return; }
+
+  const btn = document.getElementById('saveEdit');
+  btn.disabled = true;
+  btn.textContent = '⏳ جاري الحفظ...';
+
+  try {
+    // حدّث Auth profile
+    await updateProfile(currentUser, { displayName: name });
+
+    // حدّث Firestore
+    await updateDoc(doc(db, 'users', currentUser.uid), {
+      name: name,
+      phone: phone || null,
+      updatedAt: serverTimestamp()
+    });
+
+    showOk('✅ تم حفظ التغييرات');
+    setTimeout(() => {
+      document.getElementById('editForm').classList.remove('show');
+      okEl.classList.remove('show');
+      loadUser();
+    }, 1200);
+  } catch (e) {
+    showError('❌ فشل الحفظ: ' + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'حفظ';
+  }
+});
+
+// ── Logout ──
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  const ok = await window.__confirmDialog({
+    title: 'تسجيل الخروج',
+    message: 'هل تريد فعلاً تسجيل الخروج؟',
+    confirmText: 'خروج',
+    cancelText: 'بقاء',
+    danger: true
+  });
+  if (ok) logout();
+});
+
+// ── Nav ──
+document.getElementById('backBtn').addEventListener('click', () => history.back());
+document.getElementById('navHome').addEventListener('click', () => window.location.href = 'index.html');
+document.getElementById('navFav').addEventListener('click', () => window.location.href = 'favorites.html');
+document.getElementById('navAdd').addEventListener('click', () => {
+  if (!auth.currentUser) { window.location.href = 'login.html'; return; }
+  window.location.href = 'create-listing.html';
+});
+document.getElementById('navMsgs').addEventListener('click', () => window.location.href = 'messages.html');
+document.getElementById('navProfile').addEventListener('click', () => window.location.href = 'profile.html');
+</script>
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>

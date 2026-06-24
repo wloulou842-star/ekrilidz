@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>اكريلي - المفضلة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+<style>
+  body { padding-bottom: 80px; }
+
+  .header{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 16px;
+    background:rgba(4,13,6,0.95);
+    backdrop-filter:blur(10px);
+    position:sticky;top:0;z-index:100;
+    border-bottom:1px solid var(--border);
+  }
+  .back-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;color:#aaa;font-size:14px;
+  }
+  .header-title{font-size:18px;font-weight:700;color:#fff;flex:1;}
+
+  .info-bar{
+    padding:12px 16px;
+    background:rgba(4,13,6,0.5);
+    font-size:13px;color:rgba(255,255,255,0.5);
+    border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+
+  .listings-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));
+    gap:12px;
+    padding:16px;
+  }
+
+  .listing-card{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:14px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+  }
+  .listing-card:hover{transform:translateY(-2px);border-color:rgba(40,167,69,0.4);}
+
+  .card-img{
+    width:100%;height:130px;
+    object-fit:cover;
+    background:#0b2a15;
+    display:block;
+  }
+  .card-img-wrap{position:relative;}
+  .card-badge{
+    position:absolute;top:6px;right:6px;
+    background:var(--green);color:#fff;
+    font-size:9px;padding:3px 7px;
+    border-radius:6px;font-weight:700;
+  }
+  .remove-fav{
+    position:absolute;top:6px;left:6px;
+    width:28px;height:28px;
+    background:rgba(220,53,69,0.85);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:13px;cursor:pointer;
+    transition:0.2s;
+  }
+  .remove-fav:hover{background:#dc2626;transform:scale(1.1);}
+
+  .card-body{padding:8px 10px 10px;}
+  .card-title{
+    font-size:12px;font-weight:700;color:#fff;
+    margin-bottom:3px;line-height:1.3;
+    overflow:hidden;text-overflow:ellipsis;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  }
+  .card-location{
+    font-size:10px;color:rgba(255,255,255,0.45);
+    display:flex;align-items:center;gap:3px;margin-bottom:4px;
+  }
+  .card-price{
+    font-size:12px;color:var(--gold);font-weight:700;
+  }
+
+  .empty-state{
+    text-align:center;padding:80px 20px;
+    color:rgba(255,255,255,0.4);
+  }
+  .empty-state i{font-size:64px;margin-bottom:16px;display:block;color:rgba(220,53,69,0.3);}
+  .empty-state h3{color:#e2e8f0;margin-bottom:8px;font-size:18px;}
+  .empty-state p{font-size:13px;line-height:1.5;margin-bottom:20px;}
+  .empty-state a{
+    display:inline-block;
+    padding:10px 24px;
+    background:linear-gradient(135deg, var(--green), var(--green-dark));
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:700;
+    text-decoration:none;
+  }
+
+  .loader{
+    text-align:center;padding:60px 20px;
+    color:var(--muted);font-size:13px;
+  }
+  .loader i{font-size:32px;margin-bottom:10px;display:block;animation:spin 1s linear infinite;}
+  @keyframes spin{100%{transform:rotate(360deg);}}
+
+  .bottom-nav{
+    position:fixed;bottom:0;width:100%;
+    background:rgba(4,13,6,0.97);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--border);
+    display:flex;justify-content:space-around;
+    align-items:center;
+    padding:10px 0 16px;z-index:100;
+  }
+  .nav-item{
+    display:flex;flex-direction:column;align-items:center;
+    gap:3px;cursor:pointer;color:#556a5c;
+    font-size:10px;transition:0.3s;flex:1;
+  }
+  .nav-item.active,.nav-item:hover{color:var(--gold);}
+  .nav-item i{font-size:18px;}
+  .nav-add{
+    width:48px;height:48px;
+    background:var(--green);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:22px;
+    box-shadow:0 4px 15px rgba(40,167,69,0.4);
+    cursor:pointer;transition:0.3s;
+    margin-top:-14px;border:3px solid var(--bg);
+  }
+  .nav-add:hover{transform:scale(1.1);background:#218838;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="back-btn" id="backBtn"><i class="fa-solid fa-arrow-right"></i></div>
+  <div class="header-title">❤️ المفضلة</div>
+</div>
+
+<div class="info-bar" id="infoBar">جاري التحميل...</div>
+
+<div class="listings-grid" id="favGrid">
+  <div class="loader" style="grid-column:1/-1;">
+    <i class="fa-solid fa-circle-notch"></i>
+    جاري التحميل...
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" id="navHome">
+    <i class="fa-solid fa-house"></i>
+    <span>الرئيسية</span>
+  </div>
+  <div class="nav-item active" id="navFav">
+    <i class="fa-solid fa-heart"></i>
+    <span>المفضلة</span>
+  </div>
+  <div class="nav-add" id="navAdd">
+    <i class="fa-solid fa-plus"></i>
+  </div>
+  <div class="nav-item" id="navMsgs">
+    <i class="fa-solid fa-message"></i>
+    <span>رسائلي</span>
+  </div>
+  <div class="nav-item" id="navProfile">
+    <i class="fa-solid fa-user"></i>
+    <span>حسابي</span>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db } from "./js/firebase-init.js";
+import { collection, doc, getDoc, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { el } from "./js/sanitize.js";
+import { goToListing, cleanupLegacyStorage } from "./js/nav.js";
+
+cleanupLegacyStorage();
+import { HERO_PLACEHOLDER, CARD_PLACEHOLDER } from "./js/placeholder.js";
+import { toast, confirmDialog, initUXHelpers, skeletonCard, staggerIn } from "./js/ux-helpers.js";
+
+initUXHelpers();
+
+let currentUser = null;
+
+onAuthStateChanged(auth, async (user) => {
+  if (!user) {
+    window.location.href = 'login.html';
+    return;
+  }
+  currentUser = user;
+  loadFavorites();
+});
+
+async function loadFavorites() {
+  const grid = document.getElementById('favGrid');
+  const info = document.getElementById('infoBar');
+  grid.textContent = '';
+
+  try {
+    const favsSnap = await getDocs(collection(db, 'users', currentUser.uid, 'favorites'));
+
+    if (favsSnap.empty) {
+      info.textContent = '0 إعلان محفوظ';
+      grid.appendChild(renderEmpty());
+      return;
+    }
+
+    info.textContent = `${favsSnap.size} إعلان محفوظ`;
+
+    // جلب تفاصيل كل إعلان
+    const promises = favsSnap.docs.map(d => getDoc(doc(db, 'listings', d.id)));
+    const listingSnaps = await Promise.all(promises);
+
+    const cards = [];
+    listingSnaps.forEach((snap, i) => {
+      if (!snap.exists()) return; // إعلان محذوف
+      const data = snap.data();
+      const card = renderCard(snap.id, data);
+      grid.appendChild(card);
+      cards.push(card);
+    });
+    if (cards.length > 0) staggerIn(cards, 40);
+  } catch (e) {
+    console.error(e);
+    info.textContent = 'تعذّر التحميل';
+    grid.appendChild(renderError());
+  }
+}
+
+function renderCard(id, data) {
+  const card = el('div', { class: 'listing-card' });
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.remove-fav')) return;
+    goToListing(id, 'favorites');
+  });
+
+  const wrap = el('div', { class: 'card-img-wrap' });
+
+  const img = el('img', { class: 'card-img' });
+  const safeUrl = (data.image && /^https?:\/\//.test(data.image))
+    ? data.image
+    : 'CARD_PLACEHOLDER()';
+  img.src = safeUrl;
+  img.alt = '';
+  img.loading = 'lazy';
+  img.onerror = () => { img.src = 'CARD_PLACEHOLDER()'; };
+  wrap.appendChild(img);
+
+  const badge = el('span', { class: 'card-badge' });
+  if (data.isVerified) {
+    badge.style.background = 'var(--gold)';
+    badge.style.color = '#000';
+    badge.textContent = '📸 موثق';
+  } else {
+    badge.textContent = data.type || 'للبيع';
+  }
+  wrap.appendChild(badge);
+
+  const removeBtn = el('span', { class: 'remove-fav' }, '×');
+  removeBtn.title = 'إزالة من المفضلة';
+  removeBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const ok = await window.__confirmDialog({
+      title: 'إزالة من المفضلة',
+      message: 'هل تريد إزالة هذا الإعلان من مفضلتك؟',
+      confirmText: 'إزالة',
+      cancelText: 'إلغاء',
+      danger: true
+    });
+    if (!ok) return;
+    try {
+      await deleteDoc(doc(db, 'users', currentUser.uid, 'favorites', id));
+      card.style.opacity = '0.5';
+      card.style.transform = 'scale(0.9)';
+      setTimeout(() => {
+        card.remove();
+        // تحدّث العدّاد
+        const remaining = document.querySelectorAll('.listing-card').length;
+        document.getElementById('infoBar').textContent = `${remaining} إعلان محفوظ`;
+        if (remaining === 0) {
+          document.getElementById('favGrid').textContent = '';
+          document.getElementById('favGrid').appendChild(renderEmpty());
+        }
+      }, 300);
+    } catch (e) {
+      window.alert('فشل الحذف');
+    }
+  });
+  wrap.appendChild(removeBtn);
+
+  card.appendChild(wrap);
+
+  const body = el('div', { class: 'card-body' });
+  body.appendChild(el('div', { class: 'card-title' }, data.title || 'بدون عنوان'));
+
+  const loc = el('div', { class: 'card-location' });
+  const i = el('i', { class: 'fa-solid fa-location-dot' });
+  i.style.color = 'var(--green)';
+  loc.appendChild(i);
+  loc.appendChild(document.createTextNode(' ' + (data.city || 'غير محدد')));
+  body.appendChild(loc);
+
+  body.appendChild(el('div', { class: 'card-price' }, `${(Number(data.price) || 0).toLocaleString('ar-DZ')} دج`));
+  card.appendChild(body);
+
+  return card;
+}
+
+function renderEmpty() {
+  const e = el('div', { class: 'empty-state', style: 'grid-column:1/-1;' });
+  e.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
+  e.appendChild(el('h3', {}, 'لا توجد إعلانات محفوظة'));
+  e.appendChild(el('p', {}, 'اضغط على ❤️ في أي إعلان لإضافته إلى مفضلتك.'));
+  const link = el('a', { href: 'listings.html' }, 'تصفح الإعلانات');
+  e.appendChild(link);
+  return e;
+}
+
+function renderError() {
+  const e = el('div', { class: 'empty-state', style: 'grid-column:1/-1;' });
+  e.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+  e.appendChild(el('h3', {}, 'تعذّر التحميل'));
+  e.appendChild(el('p', {}, 'حاول مجدداً.'));
+  return e;
+}
+
+// ── Nav ──
+document.getElementById('backBtn').addEventListener('click', () => history.back());
+document.getElementById('navHome').addEventListener('click', () => window.location.href = 'index.html');
+document.getElementById('navFav').addEventListener('click', () => window.location.href = 'favorites.html');
+document.getElementById('navAdd').addEventListener('click', () => {
+  if (!auth.currentUser) { window.location.href = 'login.html'; return; }
+  window.location.href = 'create-listing.html';
+});
+document.getElementById('navMsgs').addEventListener('click', () => window.location.href = 'messages.html');
+document.getElementById('navProfile').addEventListener('click', () => window.location.href = 'profile.html');
+</script>
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>

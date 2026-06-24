@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكريلي - إضافة إعلان جديد</title>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#28a745">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="أكريلي">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/animations.css">
+  <style>
+    .form-container {
+      width: 100%; max-width: 650px;
+      margin: 0 auto; padding: 30px 20px 100px 20px;
+      box-sizing: border-box;
+    }
+    .header-section { text-align: center; margin-bottom: 30px; }
+    .header-section h1 { color: var(--gold); font-size: 1.8rem; margin-bottom: 5px; font-weight: 700; }
+    .header-section p { color: #aaa; font-size: 0.9rem; margin-top: 0; }
+
+    .anti-spam-banner {
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed var(--gold);
+      border-radius: 12px; padding: 15px; margin-bottom: 25px;
+      display: flex; gap: 12px; align-items: flex-start;
+    }
+    .anti-spam-banner i { color: var(--gold); font-size: 1.3rem; margin-top: 3px; }
+    .anti-spam-banner h4 { margin: 0; color: #fff; font-weight: 600; font-size: 0.95rem; }
+    .anti-spam-banner p { margin: 5px 0 0 0; font-size: 0.82rem; color: #b5b5b5; line-height: 1.5; }
+
+    .form-group-card {
+      background: var(--glass-strong); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; margin-bottom: 25px; box-shadow: var(--shadow-card);
+    }
+
+    .section-title {
+      color: #fff; font-size: 1.1rem; font-weight: 600; margin-top: 0; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 8px;
+    }
+    .section-title i { color: var(--gold); }
+
+    .input-wrapper { margin-bottom: 16px; }
+    .input-wrapper label { display: block; color: #ccc; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+
+    .row-flex { display: flex; gap: 15px; }
+    .row-flex .input-wrapper { flex: 1; }
+
+    select.input-ctrl { color: #fff; cursor: pointer; }
+    select.input-ctrl option { background: var(--card); color: #fff; }
+
+    .gps-box {
+      background: rgba(40, 167, 69, 0.03); border: 1px solid rgba(40, 167, 69, 0.2);
+      border-radius: 10px; padding: 15px; text-align: center; margin-top: 10px;
+    }
+    .btn-gps-trigger {
+      background: linear-gradient(135deg, #1e7e34, #28a745); color: white;
+      border: none; padding: 10px 20px; border-radius: 8px; font-family: 'Cairo';
+      font-weight: bold; font-size: 0.9rem; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 8px; transition: 0.2s;
+    }
+    .btn-gps-trigger:hover { transform: translateY(-2px); }
+    .gps-status { font-size: 0.8rem; color: #5cd67a; margin-top: 8px; display: none; font-weight: 600; }
+
+    .verification-box {
+      background: linear-gradient(135deg, #0b1d12 0%, #143521 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px; padding: 20px; text-align: center; position: relative;
+      overflow: hidden; box-shadow: 0 4px 15px rgba(212,175,55,0.1);
+    }
+    .badge-premium-gift {
+      position: absolute; top: 10px; left: -30px; background: var(--gold);
+      color: var(--bg); font-size: 0.7rem; font-weight: bold; padding: 4px 30px;
+      transform: rotate(-45deg); box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+    .btn-camera-trigger {
+      background: none; color: var(--gold); border: 1px solid var(--gold);
+      padding: 12px 24px; border-radius: 10px; font-family: 'Cairo'; font-weight: 700;
+      font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center;
+      gap: 10px; margin-top: 15px; transition: 0.2s; width: 100%; justify-content: center;
+    }
+    .btn-camera-trigger:hover { background: rgba(212, 175, 55, 0.1); }
+
+    .camera-preview-zone {
+      width: 100%; max-height: 200px; border-radius: 8px; margin-top: 15px;
+      display: none; object-fit: cover; border: 2px solid var(--gold);
+    }
+
+    .btn-submit-all {
+      background: linear-gradient(135deg, var(--green), #1c7430);
+      color: white; border: none; width: 100%; padding: 15px; border-radius: 12px;
+      font-family: 'Cairo'; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3); transition: 0.3s;
+    }
+    .btn-submit-all:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4); }
+    .btn-submit-all:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .upload-progress {
+      display: none; margin-top: 10px; font-size: 0.85rem; color: var(--gold);
+    }
+    .upload-progress.show { display: block; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; width: 100%; height: 70px; background: #051409;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; z-index: 1000;
+    }
+    .nav-link { display: flex; flex-direction: column; align-items: center; color: #77887d; text-decoration: none; font-size: 0.75rem; font-weight: 600; }
+    .nav-link i { font-size: 1.4rem; margin-bottom: 4px; }
+    .nav-link.active, .nav-link:hover { color: var(--gold); }
+
+    @media (min-width: 768px) {
+      .form-container { padding-top: 50px; }
+      .bottom-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+
+    <div class="header-section">
+      <h1><i class="fa-solid fa-circle-plus"></i> أضف إعلان جديد</h1>
+      <p>انشر عقارك أو سيارتك في ثوانٍ على منصة أكريلي الذكية</p>
+    </div>
+
+    <div class="anti-spam-banner">
+      <i class="fa-solid fa-shield-halved"></i>
+      <div>
+        <h4>نظام حماية جودة العروض ومكافحة السبام</h4>
+        <p>الحسابات العادية مسموح لها بنشر <strong>(إعلانين 2 فقط)</strong>. لتجاوز التقييد والاستفادة من نشر غير محدود ومدة عرض أطول، وثّق إعلانك عبر الكاميرا الحية والموقع الجغرافي لتحصل على ترقية VIP مجانية!</p>
+      </div>
+    </div>
+
+    <form id="createListingForm" onsubmit="handleSubmit(event)">
+
+      <div class="form-group-card">
+        <h3 class="section-title"><i class="fa-solid fa-file-invoice"></i> تفاصيل العرض الأساسية</h3>
+
+        <div class="input-wrapper">
+          <label>عنوان الإعلان (مثال: شقة F3 مجهزة للكراء الصيفي)</label>
+          <input type="text" id="titleInput" class="input-ctrl input-base" required maxlength="120" placeholder="اكتب عنواناً واضحاً وجذاباً...">
+        </div>
+
+        <div class="row-flex">
+          <div class="input-wrapper">
+            <label>تصنيف الإعلان</label>
+            <select class="input-ctrl input-base" id="assetType" required>
+              <option value="">اختر التصنيف...</option>
+              <optgroup label="🏢 العقارات والمصايف">
+                <option value="apartment">شقة (Apartment)</option>
+                <option value="villa">فيلا مستقلة (Villa)</option>
+                <option value="bungalow">بنغالو / منزل صيفي</option>
+                <option value="room">غرفة / استوديو</option>
+              </optgroup>
+              <optgroup label="🚗 كراء السيارات">
+                <option value="car_clean">سيارة سياحية</option>
+                <option value="car_family">سيارة عائلية / نفعية</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="input-wrapper">
+            <label>الولاية (56 ولاية)</label>
+            <select class="input-ctrl input-base" id="formWilaya" required>
+              <option value="">اختر الولاية...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-flex">
+          <div class="input-wrapper">
+            <label>السعر المطلوب (دج)</label>
+            <input type="number" id="priceInput" class="input-ctrl input-base" required min="0" max="1000000000" placeholder="مثال: 5000">
+          </div>
+          <div class="input-wrapper">
+            <label>نظام الدفع</label>
+            <select class="input-ctrl input-base" id="paymentType" required>
+              <option value="day">لكل ليلة / يوم</option>
+              <option value="month" selected>لكل شهر</option>
+              <option value="year">لكل سنة (عقد سنوي)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-wrapper">
+          <label>وصف إضافي (شروط الكراء، المرافق المتوفرة...)</label>
+          <textarea id="descInput" class="input-ctrl input-base" rows="4" maxlength="2000" placeholder="اكتب كل التفاصيل اللي تهم الزبون..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-group-card">
+        <h3 class="section-title"><i class="fa-solid fa-map-location-dot"></i> التحديد الجغرافي الدقيق</h3>
+        <p style="font-size: 0.8rem; color: #aaa; margin-top: -10px; line-height: 1.4;">ربط إعلانك بموقعك يسهّل على الزبائن العثور عليك عبر ميزة "📍 الأقرب إلي".</p>
+
+        <div class="gps-box">
+          <button type="button" class="btn-gps-trigger" onclick="getLocationGPS()">
+            <i class="fa-solid fa-location-crosshairs"></i> ربط الموقع الحالي بالـ GPS
+          </button>
+          <div class="gps-status" id="gpsStatus"></div>
+          <input type="hidden" id="latInput">
+          <input type="hidden" id="lngInput">
+        </div>
+      </div>
+
+      <div class="form-group-card">
+        <h3 class="section-title"><i class="fa-solid fa-camera-retro"></i> التوثيق بعدسة المنصة (اختياري)</h3>
+
+        <div class="verification-box">
+          <div class="badge-premium-gift">هدية VIP</div>
+          <p style="font-size: 0.88rem; color: #fff; margin-top: 5px; font-weight: 600;">التقط صورة حية الآن من داخل العقار/السيارة!</p>
+          <p style="font-size: 0.8rem; color: var(--gold); line-height: 1.4; margin-bottom: 10px;">✨ التوثيق الفوري يمنح إعلانك شارة <strong>"موثق بعدسة المنصة 📸"</strong> مع ترقية VIP مجانية وظهور في صدارة نتائج البحث، بالإضافة لـ <strong>+50 نقطة وفاء</strong> لحسابك!</p>
+
+          <button type="button" class="btn-camera-trigger" id="openCamBtn" onclick="openLiveCamera()">
+            <i class="fa-solid fa-camera"></i> افتح الكاميرا والتقط صورة التوثيق
+          </button>
+
+          <img id="cameraPreview" class="camera-preview-zone" alt="معاينة صورة التوثيق">
+          <div class="upload-progress" id="uploadProgress"></div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit-all" id="submitBtn">
+        <i class="fa-solid fa-cloud-arrow-up"></i> نشر الإعلان
+      </button>
+
+    </form>
+  </div>
+
+  <div class="bottom-nav">
+    <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a href="listings.html" class="nav-link"><i class="fa-solid fa-bullseye"></i><span>تصفح</span></a>
+    <a href="#" class="nav-link active"><i class="fa-solid fa-circle-plus"></i><span>أضف إعلان</span></a>
+    <a href="profile.html" class="nav-link"><i class="fa-regular fa-user"></i><span>حسابي</span></a>
+  </div>
+
+  <script type="module">
+    import { auth, db, storage, requireAuth } from "./js/firebase-init.js";
+    import { collection, addDoc, doc, getDoc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { cleanupLegacyStorage } from "./js/nav.js";
+    import { initUXHelpers } from "./js/ux-helpers.js";
+
+    cleanupLegacyStorage();
+    initUXHelpers();
+
+    let currentUser = null;
+    let finalPhotoFile = null;  // File object (مش base64)
+    let finalPhotoURL = null;   // URL بعد الرفع
+    let streamRef = null;
+
+    // ── حارس: لازم يكون مسجّل دخول ──
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'login.html';
+        return;
+      }
+      currentUser = user;
+    });
+
+    // ── قائمة الولايات ──
+    const algeriaWilayas = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون",
+      "50 - برج باجي مختار", "51 - أولاد جلال", "52 - بني عباس", "53 - عين صالح",
+      "54 - عين قزام", "55 - تقرت", "56 - جانت"
+    ];
+
+    const selectWilayaEl = document.getElementById('formWilaya');
+    algeriaWilayas.forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w.split(' - ')[1];
+      opt.textContent = w;
+      selectWilayaEl.appendChild(opt);
+    });
+
+    // ── GPS ──
+    window.getLocationGPS = function() {
+      const statusDiv = document.getElementById('gpsStatus');
+      if (!navigator.geolocation) {
+        statusDiv.style.display = 'block';
+        statusDiv.textContent = '⚠️ GPS غير مدعوم في هذا المتصفح';
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('latInput').value = pos.coords.latitude;
+          document.getElementById('lngInput').value = pos.coords.longitude;
+          statusDiv.style.display = 'block';
+          statusDiv.textContent = `✅ تم تحديد موقعك: (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+        },
+        () => {
+          // fallback آمن (ما نسرّبش موقع المستخدم في error)
+          document.getElementById('latInput').value = '';
+          document.getElementById('lngInput').value = '';
+          statusDiv.style.display = 'block';
+          statusDiv.textContent = '⚠️ تعذّر الوصول للموقع. فعّل الإذن وحاول مجدداً.';
+        },
+        { timeout: 10000, maximumAge: 60000 }
+      );
+    };
+
+    // ── كاميرا (WebRTC) ──
+    window.openLiveCamera = async function() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" }
+        });
+        streamRef = stream;
+
+        let video = document.getElementById('liveVideo');
+        if (!video) {
+          video = document.createElement('video');
+          video.id = 'liveVideo';
+          video.autoplay = true;
+          video.playsinline = true;
+          video.style.cssText = 'width:100%;border-radius:8px;margin-top:15px;border:2px solid var(--green);';
+          document.querySelector('.verification-box').appendChild(video);
+
+          const captureBtn = document.createElement('button');
+          captureBtn.type = 'button';
+          captureBtn.innerHTML = '📸 التقط الصورة';
+          captureBtn.className = 'btn-camera-trigger';
+          captureBtn.style.cssText = 'background:#dc3545;color:white;border:none;margin-top:10px;';
+          captureBtn.onclick = capturePhoto;
+          document.querySelector('.verification-box').appendChild(captureBtn);
+        }
+
+        video.srcObject = stream;
+        document.getElementById('openCamBtn').style.display = 'none';
+      } catch (err) {
+        window.alert("أكريلي يحتاج صلاحية الكاميرا للتوثيق!");
+      }
+    };
+
+    function capturePhoto() {
+      const video = document.getElementById('liveVideo');
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+
+      // حوّل لـ File (مش base64)
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        finalPhotoFile = new File([blob], `verify-${Date.now()}.jpg`, { type: 'image/jpeg' });
+
+        const preview = document.getElementById('cameraPreview');
+        preview.src = URL.createObjectURL(blob);
+        preview.style.display = 'block';
+
+        if (streamRef) streamRef.getTracks().forEach(t => t.stop());
+        video.remove();
+        window.alert("✅ تم التقاط الصورة. ستُرفع مع الإعلان.");
+      }, 'image/jpeg', 0.85);
+    }
+
+    // ── رفع الصورة على Storage (مع progress) ──
+    async function uploadPhoto(userId) {
+      if (!finalPhotoFile) return null;
+
+      const progressEl = document.getElementById('uploadProgress');
+      progressEl.classList.add('show');
+      progressEl.textContent = '⏳ جاري رفع الصورة...';
+
+      const filename = `verify-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const storageRef = ref(storage, `listings/${userId}/${filename}`);
+
+      try {
+        const snap = await uploadBytes(storageRef, finalPhotoFile, {
+          contentType: 'image/jpeg',
+          customMetadata: { uploadedBy: userId }
+        });
+        const url = await getDownloadURL(snap.ref);
+        progressEl.textContent = '✅ تم رفع الصورة';
+        return url;
+      } catch (e) {
+        progressEl.textContent = '❌ فشل رفع الصورة';
+        throw e;
+      }
+    }
+
+    // ── حفظ الإعلان (Server-side quota check) ──
+    window.handleSubmit = async function(e) {
+      e.preventDefault();
+      if (!currentUser) { window.alert("يرجى تسجيل الدخول أولاً"); return; }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ جاري النشر...';
+
+      try {
+        const title = document.getElementById('titleInput').value.trim();
+        const price = Number(document.getElementById('priceInput').value);
+
+        if (!title || !price) { window.alert("يرجى إدخال العنوان والسعر"); return; }
+        if (title.length > 120) { window.alert("العنوان طويل جداً"); return; }
+
+        // ── فحص quota (الحماية في الـ Security Rules كمان) ──
+        const userRef = doc(db, 'users', currentUser.uid);
+        const userSnap = await getDoc(userRef);
+        const userData = userSnap.exists() ? userSnap.data() : { listingsCount: 0, vip: false };
+
+        if (!userData.vip && (userData.listingsCount || 0) >= 2) {
+          window.alert("⚠️ وصلت لحد الـ 2 إعلانات المجانية. وثّق حسابك للحصول على VIP ونشر غير محدود!");
+          return;
+        }
+
+        // ── رفع الصورة أولاً (لو موجودة) ──
+        let imageUrl = null;
+        if (finalPhotoFile) {
+          imageUrl = await uploadPhoto(currentUser.uid);
+        }
+
+        const hasGps = document.getElementById('latInput').value !== '';
+        const hasPhoto = !!imageUrl;
+
+        // ── بناء searchTerms للبحث السريع (lowercase tokens) ──
+        const searchTerms = [
+          title.toLowerCase().slice(0, 20),
+          document.getElementById('assetType').value,
+          document.getElementById('formWilaya').value.toLowerCase()
+        ].filter(Boolean);
+
+        // ── حفظ الإعلان ──
+        const newListingRef = await addDoc(collection(db, 'listings'), {
+          hostId: currentUser.uid,
+          title: title,
+          type: document.getElementById('assetType').value,
+          city: document.getElementById('formWilaya').value,
+          price: price,
+          paymentType: document.getElementById('paymentType').value,
+          description: document.getElementById('descInput').value.trim(),
+          lat: hasGps ? Number(document.getElementById('latInput').value) : null,
+          lng: hasGps ? Number(document.getElementById('lngInput').value) : null,
+          image: imageUrl,
+          isVerified: hasGps && hasPhoto,
+          searchTerms: searchTerms,
+          createdAt: serverTimestamp()
+        });
+
+        // ── تحديث عداد المستخدم ──
+        if (userSnap.exists()) {
+          await updateDoc(userRef, {
+            listingsCount: increment(1),
+            ...(hasGps && hasPhoto ? { vip: true, vipSince: serverTimestamp() } : {})
+          });
+        } else {
+          await updateDoc(userRef, {
+            email: currentUser.email,
+            listingsCount: 1,
+            vip: !!(hasGps && hasPhoto),
+            vipSince: (hasGps && hasPhoto) ? serverTimestamp() : null,
+            createdAt: serverTimestamp()
+          });
+        }
+
+        const msg = (hasGps && hasPhoto)
+          ? "👑 تم نشر إعلانك كـ VIP موثق! +50 نقطة وفاء 🎁"
+          : "🎉 تم نشر إعلانك بنجاح!";
+        window.alert(msg);
+        window.location.href = "Owner.html";
+      } catch (err) {
+        console.error(err);
+        window.alert("حدث خطأ أثناء النشر: " + (err.message || 'حاول مجدداً'));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> نشر الإعلان';
+      }
+    };
+  </script>
+<script src="pwa/pwa-register.js"></script>
+</body>
+</html>
