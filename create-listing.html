@@ -243,6 +243,7 @@
   </div>
 
   <script type="module">
+    import "./js/analytics-init.js";
     import { auth, db, storage, requireAuth } from "./js/firebase-init.js";
     import { collection, addDoc, doc, getDoc, updateDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
